@@ -248,7 +248,8 @@ $("hear").onclick = async () => {
 
 // --- a file of what was heard
 
-let maker = null;   // the Worker, while it makes one
+let taken = [];     // what was heard, up to when Export was pressed
+let maker = null;   // the Worker, while it makes a file of it
 function finish(text, ...more) {
   maker?.terminate();
   maker = null;
@@ -260,7 +261,8 @@ function finish(text, ...more) {
 $("export").onclick = () => {
   if (!player.moments.length) return;   // nothing has sounded yet
   if (player.playing) { stop(); show("says", "Stopped. Play goes on from here."); }
-  const time = Math.round(player.moments.reduce((sum, m) => sum + stepSeconds(m.about), 0));
+  taken = player.moments.map(({ sound, ghosts, ways, about, nth }) => ({ sound, ghosts, ways, about, nth }));
+  const time = Math.round(taken.reduce((sum, m) => sum + stepSeconds(m.about), 0));
   show("h-export", `Export ${time} seconds of ${page.name}`);
   finish("");
   $("exporting").showModal();
@@ -283,7 +285,7 @@ $("kinds").onclick = (e) => {
     link.click();
   };
   maker.onerror = (e) => finish(e.message || "The exporter could not be loaded.");
-  maker.postMessage({ kind, name: page.name, steps: player.moments.map(({ sound, ghosts, ways, about, nth }) => ({ sound, ghosts, ways, about, nth })) });
+  maker.postMessage({ kind, name: page.name, steps: taken });
 };
 $("close").onclick = () => (maker ? finish("Cancelled.") : $("exporting").close());
 $("exporting").onclose = () => {
