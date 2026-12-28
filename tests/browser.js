@@ -46,10 +46,22 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
     return n;
   }, [from, time]);
 
+  /** Presses Export, which is to offer as many seconds as were heard. */
+  const offered = async (name) => {
+    await page.click("#export");
+    const given = Number(new RegExp(`Export (\\d+) seconds of ${name}`).exec(await page.innerText("#h-export"))[1]);
+    const played = await page.evaluate(() => heard.reduce((sum, h) => sum + h.n / 44100, 0));
+    assert(Math.abs(given - played) < 2, `${name}: offers ${given} of ${played} seconds`);
+    return given;
+  };
+
   await page.goto(url);
   await says("says", "One of its performances");
   assert(await blue("#roll") > 500, "the roll shows no notes");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "wider than the screen");
+  await page.click("#export");   // the performance on the roll was not heard, so it is not one to keep
+  await says("says", "Press Play first");
+  assert(!await page.isVisible("#exporting"));
 
   await page.click("#play");   // and it plays on, whatever song is chosen
   for (const name of ["Drop", "Philosophers", "Canon", "Acid", "Phase", "Rain", "Hello"]) {
@@ -115,9 +127,11 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
   await page.click("#compose");
   await says("answer", "Goal is 16 steps away");
 
-  // Every kind of file, of what the roll shows.
-  await page.click("#export");
-  const seconds = Number(/Export (\d+) seconds of Philosophers/.exec(await page.innerText("#h-export"))[1]) + 3;
+  // Export offers all that was heard. Each kind of file holds that, and three seconds in which it rings out.
+  await page.evaluate(() => { heard.length = 0; });
+  await page.click("#play");
+  await page.waitForFunction(() => heard.length > 80);
+  const seconds = await offered("Philosophers") + 3;
   for (const [kind, begins] of Object.entries({ wav: /^RIFF/, mid: /^MThd/, mp3: /^(ID3|\xff[\xe2-\xff])/, mp4: /^....ftyp/s })) {
     const saved = page.waitForEvent("download", { timeout: 120000 });
     await page.click(`[data-kind=${kind}]`);
@@ -147,6 +161,20 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
     await page.click("#play");
     await page.waitForTimeout(9000);
     await page.screenshot({ path: process.env.SHOT });
+  }
+  // A long performance is all there too. The clock of the sound runs fast, so as not to wait five minutes.
+  if (device === "desk") {
+    await page.addInitScript(() => {
+      const { get } = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, "currentTime");
+      Object.defineProperty(BaseAudioContext.prototype, "currentTime", { get() { return 100 * get.call(this); } });
+    });
+    await page.goto(`${url}#drop`);
+    await page.reload();
+    await says("says", "One of its performances");
+    await page.click("#play");
+    await page.waitForFunction(() => heard.length > 2500, null, { timeout: 120000 });
+    await offered("Drop");
+    await page.click("#close");
   }
   await page.goto(`${url}guide/`);
   assert.equal(await page.innerText("article h1"), "Writing a song");

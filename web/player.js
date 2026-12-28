@@ -2,10 +2,10 @@
 import { RATE, stepSeconds } from "./sound.js";
 
 const AHEAD = 0.22, HIDDEN = 2.5;   // seconds of sound that are ready before they are heard. A hidden page is woken once a second
-const KEPT = 2048;                  // moments that are remembered
 
 export class Player {
   moments = [];         // {at, nth, about, sound, state, violated, ways, ghosts}
+  preview = false;      // while they are of a performance that nobody hears
   ahead = [];           // those that were ready when it stopped, and are to be heard yet
   playing = false;
   pumping = null;       // while it gets the next moments ready
@@ -25,14 +25,18 @@ export class Player {
     return this.playing ? time : Math.min(time, this.until);
   }
 
+  /** The moments that were heard, all of them. */
+  get heard() { return this.preview ? [] : this.moments; }
+
   /** Shows a performance that nobody hears. */
   show(moments) {
     const about = this.about(), each = stepSeconds(about), end = this.audio?.currentTime ?? 0;
     this.moments = moments.map((m, nth) => ({ ...m, nth, about, at: end - (moments.length - nth) * each }));
     this.until = end;
+    this.preview = true;
   }
 
-  clear() { this.moments = []; this.ahead = []; this.mixer.postMessage(null); }
+  clear() { this.moments = []; this.ahead = []; this.preview = false; this.mixer.postMessage(null); }
   mix(step) { return new Promise((resolve) => { this.mixer.onmessage = ({ data }) => resolve(data); this.mixer.postMessage(step); }); }   // one at a time
 
   /** To be called from a click, or a browser stays silent. */
@@ -78,7 +82,6 @@ export class Player {
       const samples = await this.mix({ sound: moment.sound, about, nth });
       if (over()) { this.ahead.push({ ...moment, nth }); return; }
       this.moments.push({ ...moment, nth, about, at: this.put(samples, gain) });
-      if (this.moments.length > KEPT) this.moments.splice(0, 2);   // two, so that the first is still one that no swing holds back
     }
   }
 
