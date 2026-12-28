@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing a song · Temporal Beat Studio</title>
+<meta name="description" content="How to write a song as a TLA+ spec: from an empty file to a checked song, and every voice, drum and helper there is.">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <p class="wide bar"><a href="../">Temporal Beat Studio</a> <span><a href="https://github.com/soasme/TemporalBeatStudio">Source</a></span></p>
+</header>
+<main class="wide" style="display: block"><article class="guide">
+<h1>Writing a song</h1>
+<p>A song is a <a href="https://lamport.azurewebsites.net/tla/tla.html">TLA⁺</a> module that says three things: how the music begins (<code>Init</code>),
+what may come next (<code>Next</code>), and what each moment sounds like (<code>Play</code>). This page starts from an empty file and ends with a song
+that the checker has gone through. To follow it, open Hello in <a href="https://temporalbeatstudio.julin.ai/#hello">the studio</a>, clear it, and write.</p>
+<h2>A beat</h2>
+<pre><code class="language-tla">---- MODULE Hello ----
+EXTENDS Beat
+
+VARIABLE step
+vars == &lt;&lt;step&gt;&gt;
+
+Init == step = 0
+Next == step&#39; = (step + 1) % 16
+
+Play == &lt;&lt; Drum(&quot;kick&quot;, &quot;x...x...x...x...&quot;, step),
+           Drum(&quot;hat&quot;,  &quot;..x...x...x...x.&quot;, step) &gt;&gt;
+====
+</code></pre>
+<p><code>EXTENDS Beat</code> brings in the studio&#39;s library. <code>step</code> is where we are in the bar. <code>Next</code> relates the step now to <code>step&#39;</code>, the step
+after it, and the studio takes one such step for every sixteenth note.</p>
+<p><code>Play</code> looks at the state and gives the sounds that begin there. In a pattern, <code>x</code> is a hit, <code>o</code> a soft one, and anything else is none.</p>
+<h2>A tune that nobody wrote</h2>
+<p>Now a second variable, which <code>Next</code> does not pin down:</p>
+<pre><code class="language-tla">VARIABLES step, note
+vars == &lt;&lt;step, note&gt;&gt;
+
+Init == step = 0 /\ note = 0
+Next == /\ step&#39; = (step + 1) % 16
+        /\ IF step % 2 = 1 THEN note&#39; \in {note - 1, note + 1}
+                           ELSE UNCHANGED note
+
+Play == &lt;&lt; Drum(&quot;kick&quot;, &quot;x...x...x...x...&quot;, step),
+           Drum(&quot;hat&quot;,  &quot;..x...x...x...x.&quot;, step),
+           When(step % 2 = 0, Note(&quot;pluck&quot;, Degree(69, Pentatonic, note), 2)) &gt;&gt;
+</code></pre>
+<p><code>note&#39; \in {note - 1, note + 1}</code> says that the tune goes down or up. It does not say which, so each time the studio
+throws the dice. <code>Degree(69, Pentatonic, note)</code> turns the number into a pitch: 69 is the A that orchestras tune to, and <code>note</code> counts
+along the scale from there.</p>
+<h2>A rule, and the checker</h2>
+<p>Left alone, this tune wanders off to where nobody can hear it. Say where it has to stay:</p>
+<pre><code class="language-tla">InRange == note \in -3..6
+</code></pre>
+<p>A rule is any formula with a name. To have it checked, name it in <code>Hello.cfg</code>, which the second tab shows:</p>
+<pre><code>INIT Init
+NEXT Next
+INVARIANT InRange
+</code></pre>
+<p>Press &quot;Check every performance&quot;. The checker follows every way that the dice can fall, and finds one that leaves the range:
+&quot;InRange can be broken, after 9 moments.&quot; Press &quot;Hear it go wrong&quot; to hear those.</p>
+<p>Now have <code>Next</code> keep the rule, and check again:</p>
+<pre><code class="language-tla">Next == /\ step&#39; = (step + 1) % 16
+        /\ IF step % 2 = 1 THEN note&#39; \in {note - 1, note + 1} \cap (-3..6)
+                           ELSE UNCHANGED note
+</code></pre>
+<p>&quot;Every performance keeps the rules, and none gets stuck: 80 states.&quot; There are endlessly many performances, but they all move among 80 states, and
+the checker has seen each. &quot;None gets stuck&quot; is a rule you get for nothing: in every state, some step is possible.</p>
+<h2>Somewhere to go</h2>
+<p><code>Goal</code> names a moment that you would like the music to reach. &quot;Compose a way to Goal&quot; then finds a shortest performance that gets there.</p>
+<pre><code class="language-tla">Goal == note = 6 /\ step = 0
+</code></pre>
+<h2>A pad to hold</h2>
+<pre><code class="language-tla">Next == \E held \in Hands({&quot;climb&quot;}) :
+        /\ step&#39; = (step + 1) % 16
+        /\ IF step % 2 = 0 THEN UNCHANGED note
+           ELSE IF &quot;climb&quot; \in held THEN note&#39; = Min(note + 1, 6)
+           ELSE note&#39; \in {note - 1, note + 1} \cap (-3..6)
+</code></pre>
+<p>This reads: there is a set of pads that somebody holds, and with it the step goes so. While you play, that is what you hold. While the checker looks,
+it is every set there can be, on every step. So a rule that holds is one that no performer can break.</p>
+<h2>Numbers to turn</h2>
+<p>A definition that is only a number becomes a slider in the studio if its comment says from where to where, and one that is <code>TRUE</code> or <code>FALSE</code>
+becomes a switch. <code>Tempo</code> is always a slider.</p>
+<pre><code class="language-tla">Tempo == 110
+Reach == 2      \* 1 to 4
+Song  == [title |-&gt; &quot;Hello&quot;, bpm |-&gt; Tempo]
+Next  == /\ step&#39; = (step + 1) % 16
+         /\ IF step % 2 = 1 THEN note&#39; \in ((note - Reach)..(note + Reach)) \cap (-3..6)
+                            ELSE UNCHANGED note
+</code></pre>
+<p><code>Song</code> may set <code>bpm</code> (from 20 to 400, or else 120), <code>beat</code>, the number of steps in a beat (from 1 to 16, or else 4), and <code>swing</code>, how late every second step
+comes, in percent of a step (from 0 to 75, or else 0).</p>
+<h2>Keeping it</h2>
+<p>Export makes a file of what the roll has shown: an MP4 film of it with its sound, an MP3 or WAV of the sound, or the notes as MIDI. An MP4 needs a browser that can
+encode H.264, as Chrome, Edge and Safari can.</p>
+<h2>Ideas that work</h2>
+<ul>
+<li><strong>Give the music a clock that comes round</strong>, as <code>(step + 1) % 16</code> does. A counter that only grows gives the checker no end of states.</li>
+<li><strong>Keep in the state only what the future depends on.</strong> What follows from it belongs in a definition, as <code>Play</code> is one.</li>
+<li><strong>Start from a mechanism you know.</strong> <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/songs/Canon.tla">Canon</a> is a queue, <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/songs/Drop.tla">Drop</a> a two-phase commit, <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/songs/Acid.tla">Acid</a> a shift register, and
+<a href="https://github.com/soasme/TemporalBeatStudio/blob/main/songs/Philosophers.tla">Philosophers</a> has forks.</li>
+<li><strong>Say what must be true to an ear</strong>, not how you went about it: &quot;on the beat, the two voices agree&quot;. Then change the rules as you like, and check.</li>
+</ul>
+<h2>Every sound</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Note(voice, pitch, steps)</code></td>
+<td>a note, held for that many steps</td>
+</tr>
+<tr>
+<td><code>NoteEx(voice, pitch, steps, volume)</code></td>
+<td>the same, with a volume in percent</td>
+</tr>
+<tr>
+<td><code>Chord(voice, pitches, steps)</code></td>
+<td>a note for each of a set of pitches. <code>ChordEx</code> has a volume</td>
+</tr>
+<tr>
+<td><code>Hit(drum)</code></td>
+<td>a drum. <code>HitEx(drum, volume)</code> has a volume</td>
+</tr>
+<tr>
+<td><code>Drum(drum, pattern, step)</code></td>
+<td>a drum where the pattern says so</td>
+</tr>
+<tr>
+<td><code>Volume(voice, percent)</code>, <code>Bright(voice, percent)</code></td>
+<td>set a voice or, for <code>Volume</code>, a drum, until it is set again</td>
+</tr>
+<tr>
+<td><code>When(condition, sound)</code></td>
+<td>the sound, or none</td>
+</tr>
+<tr>
+<td><code>Rest</code></td>
+<td>none</td>
+</tr>
+</tbody></table>
+<p>A sequence of sounds, or a set of them, is a sound too, and all of it begins together.</p>
+<p>The voices are <code>bass</code>, <code>acid</code>, <code>keys</code>, <code>pad</code>, <code>pluck</code>, <code>bell</code>, <code>marimba</code> and <code>lead</code>. The drums are <code>kick</code>, <code>snare</code>, <code>clap</code>, <code>hat</code>, <code>open</code>, <code>rim</code>, <code>tom</code>, <code>shaker</code> and <code>crackle</code>.
+Pitches are MIDI numbers: 60 is middle C, and 12 is an octave.</p>
+<h2>Every helper</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>At(pattern, step)</code>, <code>On(pattern, step)</code></td>
+<td>the character there, and whether it is a hit</td>
+</tr>
+<tr>
+<td><code>Euclid(k, n, step)</code></td>
+<td>whether one of k hits, spread evenly over n steps, is here</td>
+</tr>
+<tr>
+<td><code>Degree(root, scale, d)</code></td>
+<td>the pitch of a degree of a scale, from 0. It goes on past the octave, both ways</td>
+</tr>
+<tr>
+<td><code>Major</code>, <code>Minor</code>, <code>Dorian</code>, <code>Phrygian</code>, <code>Lydian</code>, <code>Mixolydian</code>, <code>Harmonic</code>, <code>Pentatonic</code></td>
+<td>scales</td>
+</tr>
+<tr>
+<td><code>InKey(pitch, root, scale)</code></td>
+<td>whether a pitch is in it</td>
+</tr>
+<tr>
+<td><code>Interval(p, q)</code>, <code>Clash(p, q)</code></td>
+<td>how far apart two pitches are, from 0 to 6, and whether they grate</td>
+</tr>
+<tr>
+<td><code>Min</code>, <code>Max</code>, <code>Clamp(x, low, high)</code>, <code>Abs</code>, <code>Range(sequence)</code></td>
+<td>numbers and sequences</td>
+</tr>
+</tbody></table>
+<p>They are defined in <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/src/Beat.tla">Beat.tla</a>, in a line or two each.</p>
+<h2>On your computer</h2>
+<p><code>tbeat</code> does the same without a browser: <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/README.md#on-the-command-line">how to install it</a>.</p>
+<pre><code class="language-sh">tbeat new Mysong
+tbeat check Mysong.tla --hear
+tbeat render Mysong.tla --seed 7 --hold climb -o take7.wav
+tbeat compose Mysong.tla -o goal.mid
+</code></pre>
+<p>The files are ordinary TLA⁺, so TLC checks them too, with <a href="https://github.com/soasme/TemporalBeatStudio/blob/main/src/Beat.tla"><code>Beat.tla</code></a> beside them.</p>
+
+</article></main>
+</body>
+</html>
