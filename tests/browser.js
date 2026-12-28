@@ -144,7 +144,7 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
     assert.equal(file.suggestedFilename(), `Philosophers.${kind}`);
     assert.match(readFileSync(path).subarray(0, 12).toString("latin1"), begins);
     if (process.env.SHOTS) await file.saveAs(`${process.env.SHOTS}/${device}.${kind}`);
-    if (!/mp[34]/.test(kind)) continue;
+    if (kind === "mid") continue;
     // The browser itself reads it back.
     const length = await page.evaluate(async ([kind, url]) => { const v = document.createElement(kind === "mp4" ? "video" : "audio"); v.src = url; await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(v.error); }); return [v.duration, v.videoWidth, v.videoHeight]; }, [kind, await page.getAttribute("#kept a", "href")]);
     assert(Math.abs(length[0] - seconds) < 1.5, `${kind}: ${length} for ${seconds} seconds`);
