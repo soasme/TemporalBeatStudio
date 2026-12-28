@@ -1,0 +1,55 @@
+check: holds, 487815 states
+goal: found, 281148 states
+    [queue |-> <<2, 1, 0, 1, 4>>, step |-> 28]
+    [queue |-> <<1, 0, 1, 4, 3>>, step |-> 29]
+    [queue |-> <<0, 1, 4, 3, 0>>, step |-> 30]
+    is moment 31
+play: [title |-> "Canon", bpm |-> 84, beat |-> 2, swing |-> 0]
+   1 pluck 81x2, keys 62x2 90%, bass 38x7 50%, pad 50x8 55%
+   2 pluck 79x2, keys 62x2 90%
+   3 pluck 77x2, keys 62x2 90%
+   4 pluck 79x2, keys 62x2 90%
+   5 pluck 84x2, keys 69x2 90%
+   6 pluck 83x2, keys 67x2 90%
+   7 pluck 86x2, keys 65x2 90%
+   8 pluck 84x2, keys 67x2 90%
+   9 pluck 81x2, keys 72x2 90%, bass 45x7 50%, pad 57x8 55%
+  10 pluck 83x2, keys 71x2 90%
+  11 pluck 77x2, keys 74x2 90%
+  12 pluck 79x2, keys 72x2 90%
+  13 pluck 77x2, keys 69x2 90%
+  14 pluck 76x2, keys 71x2 90%
+  15 pluck 81x2, keys 65x2 90%
+  16 pluck 79x2, keys 67x2 90%
+  17 pluck 86x2, keys 65x2 90%, bass 43x7 50%, pad 55x8 55%
+  18 pluck 84x2, keys 64x2 90%
+  19 pluck 89x2, keys 69x2 90%
+  20 pluck 88x2, keys 67x2 90%
+  21 pluck 89x2, keys 74x2 90%
+  22 pluck 84x2, keys 72x2 90%
+  23 pluck 86x2, keys 77x2 90%
+  24 pluck 83x2, keys 76x2 90%
+  25 pluck 81x2, keys 77x2 90%, bass 45x7 50%, pad 57x8 55%
+  26 pluck 88x2, keys 72x2 90%
+  27 pluck 86x2, keys 74x2 90%
+  28 pluck 84x2, keys 71x2 90%
+  29 pluck 88x2, keys 69x2 90%
+  30 pluck 86x2, keys 76x2 90%
+  31 pluck 89x2, keys 74x2 90%
+  32 pluck 88x2, keys 72x2 90%
+  33 pluck 84x2, keys 76x2 90%, bass 38x7 50%, pad 50x8 55%
+  34 pluck 86x2, keys 74x2 90%
+  35 pluck 84x2, keys 77x2 90%
+  36 pluck 86x2, keys 76x2 90%
+  37 pluck 81x2, keys 72x2 90%
+  38 pluck 83x2, keys 74x2 90%
+  39 pluck 79x2, keys 72x2 90%
+  40 pluck 86x2, keys 74x2 90%
+  41 pluck 84x2, keys 69x2 90%, bass 45x7 50%, pad 57x8 55%
+  42 pluck 83x2, keys 71x2 90%
+  43 pluck 88x2, keys 67x2 90%
+  44 pluck 86x2, keys 74x2 90%
+  45 pluck 79x2, keys 72x2 90%
+  46 pluck 81x2, keys 71x2 90%
+  47 pluck 84x2, keys 76x2 90%
+  48 pluck 83x2, keys 74x2 90%

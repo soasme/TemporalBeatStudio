@@ -1,0 +1,55 @@
+check: holds, 130560 states
+goal: found, 60163 states
+    [bits |-> <<1, 1, 1, 1, 1, 1, 1, 1>>, step |-> 26, cut |-> 7, bare |-> FALSE]
+    [bits |-> <<1, 1, 1, 1, 1, 1, 1, 1>>, step |-> 27, cut |-> 7, bare |-> FALSE]
+    [bits |-> <<1, 1, 1, 1, 1, 1, 1, 1>>, step |-> 28, cut |-> 8, bare |-> FALSE]
+    is moment 29
+play: [title |-> "Acid", bpm |-> 128, beat |-> 4, swing |-> 0]
+   1 acid 45x2 bright 0.25, kick, hat 45%, pad 57x32 45%, pad 64x32 40%
+   2 acid 57x1 bright 0.25
+   3 hat
+   4 acid 57x1 65% bright 0.25
+   5 acid 50x2 65% bright 0.25, kick, hat 45%
+   6 acid 45x1 bright 0.25
+   7 acid 46x1 65% bright 0.25, hat
+   8 rest
+   9 acid 50x2 bright 0.25, kick, hat 45%
+  10 acid 57x1 bright 0.25
+  11 hat
+  12 acid 57x1 65% bright 0.25
+  13 acid 50x2 65% bright 0.25, kick, hat 45%
+  14 acid 45x1 bright 0.25
+  15 acid 46x1 65% bright 0.25, hat
+  16 hat 45%
+  17 acid 45x2 bright 0.25, kick, hat 45%
+  18 acid 57x2 bright 0.25
+  19 hat
+  20 acid 55x1 65% bright 0.25
+  21 acid 50x2 65% bright 0.25, kick, hat 45%
+  22 acid 50x1 bright 0.25
+  23 acid 46x1 65% bright 0.25, hat
+  24 rest
+  25 acid 57x2 bright 0.25, kick, hat 45%
+  26 acid 57x2 bright 0.25
+  27 hat
+  28 acid 55x1 65% bright 0.25
+  29 acid 50x2 65% bright 0.25, kick, hat 45%
+  30 acid 50x1 bright 0.25
+  31 acid 46x1 65% bright 0.25, hat
+  32 hat 45%
+  33 acid 45x2 bright 0.25, kick, hat 45%, pad 57x32 45%, pad 64x32 40%
+  34 acid 46x2 bright 0.25
+  35 hat
+  36 acid 55x1 bright 0.25
+  37 acid 52x2 65% bright 0.25, kick, hat 45%
+  38 acid 50x1 bright 0.25
+  39 acid 55x1 65% bright 0.25, hat
+  40 rest
+  41 acid 57x2 bright 0.25, kick, hat 45%
+  42 acid 46x2 bright 0.25
+  43 hat
+  44 acid 55x1 bright 0.25
+  45 acid 52x2 65% bright 0.25, kick, hat 45%
+  46 acid 50x1 bright 0.25
+  47 acid 55x1 65% bright 0.25, hat
+  48 hat 45%

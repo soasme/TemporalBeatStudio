@@ -1,0 +1,2 @@
+check: holds, 1 states
+play: error: Song: bpm is to be from 20 to 400, not 900

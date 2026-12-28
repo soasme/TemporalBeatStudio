@@ -1,0 +1,55 @@
+check: holds, 80 states
+goal: found, 62 states
+    [step |-> 14, note |-> 5]
+    [step |-> 15, note |-> 5]
+    [step |-> 0, note |-> 6]
+    is moment 17
+play: [title |-> "Hello", bpm |-> 110, beat |-> 4, swing |-> 0]
+   1 kick, hat, pluck 69x2, pad 57x16, pad 60x16, pad 64x16
+   2 hat 45%
+   3 hat, pluck 67x2
+   4 hat 45%
+   5 kick, snare, hat, pluck 69x2
+   6 hat 45%
+   7 hat, pluck 72x2
+   8 hat 45%
+   9 kick, hat, pluck 69x2
+  10 hat 45%
+  11 hat, pluck 67x2
+  12 hat 45%
+  13 kick, snare, hat, pluck 64x2
+  14 hat 45%
+  15 hat, pluck 67x2
+  16 hat 45%
+  17 kick, hat, pluck 69x2, pad 57x16, pad 60x16, pad 64x16
+  18 hat 45%
+  19 hat, pluck 72x2
+  20 hat 45%
+  21 kick, snare, hat, pluck 74x2
+  22 hat 45%
+  23 hat, pluck 76x2
+  24 hat 45%
+  25 kick, hat, pluck 74x2
+  26 hat 45%
+  27 hat, pluck 76x2
+  28 hat 45%
+  29 kick, snare, hat, pluck 79x2
+  30 hat 45%
+  31 hat, pluck 81x2
+  32 hat 45%
+  33 kick, hat, pluck 84x2, pad 57x16, pad 60x16, pad 64x16
+  34 hat 45%
+  35 hat, pluck 81x2
+  36 hat 45%
+  37 kick, snare, hat, pluck 79x2
+  38 hat 45%
+  39 hat, pluck 76x2
+  40 hat 45%
+  41 kick, hat, pluck 74x2
+  42 hat 45%
+  43 hat, pluck 76x2
+  44 hat 45%
+  45 kick, snare, hat, pluck 74x2
+  46 hat 45%
+  47 hat, pluck 76x2
+  48 hat 45%

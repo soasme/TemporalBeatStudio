@@ -1,0 +1,12 @@
+check: silence, 4 states
+    [left |-> 2]
+    [left |-> 1]
+    [left |-> 0]
+    is moment 4
+goal: never, 4 states
+play: [title |-> "Silence", bpm |-> 120, beat |-> 4, swing |-> 0]
+   1 pluck 63x1
+   2 pluck 62x1
+   3 pluck 61x1
+   4 pluck 60x1
+     and no step more

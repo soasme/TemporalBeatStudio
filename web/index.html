@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Beat Studio</title>
+<meta name="description" content="Write a song as rules in TLA+, play it at once, change it while it plays, and have a model checker look at every performance there can be.">
+<meta property="og:title" content="Temporal Beat Studio">
+<meta property="og:description" content="Write a song as rules in TLA+, play it at once, change it while it plays, and have a model checker look at every performance there can be.">
+<meta property="og:image" content="https://soasme.github.io/TemporalBeatStudio/studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "@soasme/manyan": "./manyan/index.js" } }</script>
+</head>
+<body>
+<header>
+  <p class="wide bar">Temporal Beat Studio <span><a href="guide/">Guide</a> <a href="https://github.com/soasme/TemporalBeatStudio">Source</a></span></p>
+  <h1 class="wide" id="songs">song ∈ { … }</h1>
+  <div class="wide"><p id="about">Make music by writing its rules.</p></div>
+  <canvas id="roll" role="img" aria-label="The notes that were played, and in outline those that could have been"></canvas>
+  <div class="wide" id="deck">
+    <button type="button" id="play" disabled>Play</button>
+    <button type="button" id="again" disabled>Start again</button>
+    <span id="pads"></span>
+    <p id="says" role="status">Loading the checker…</p>
+  </div>
+</header>
+
+<main class="wide">
+  <section aria-labelledby="h-numbers"><h2 id="h-numbers">Turn a number</h2><div id="numbers"></div></section>
+  <section aria-labelledby="h-check"><h2 id="h-check">Ask the checker</h2>
+    <p>You hear one performance. The checker looks at all of them.</p>
+    <div class="row"><button type="button" id="check" disabled>Check every performance</button><button type="button" id="compose" disabled>Compose a way to Goal</button></div>
+    <p id="answer" role="status"></p><button type="button" id="hear" hidden>Hear it</button>
+  </section>
+  <section aria-labelledby="h-keep"><h2 id="h-keep">Keep what you heard</h2>
+    <div class="row"><button type="button" id="wav" disabled>Save as WAV</button><button type="button" id="mid" disabled>Save as MIDI</button></div>
+    <p id="kept" role="status"></p>
+  </section>
+
+  <section id="rules" aria-labelledby="h-rules"><h2 id="h-rules">Change the rules while it plays</h2>
+    <p>A state is a moment, <i>Next</i> is a step of the sequencer, and <i>Play</i> says what begins to sound. What the rules leave open is up to chance.</p>
+    <div class="tabs"><button type="button" id="tla" aria-pressed="true">Song.tla</button><button type="button" id="cfg" aria-pressed="false">Song.cfg</button><button type="button" id="undo" hidden>Undo my changes</button></div>
+    <textarea id="text" aria-label="The spec of the song" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div id="wrong" role="alert"></div>
+    <h3>The state now</h3>
+    <dl id="state"></dl>
+    <p>The <a href="guide/">guide</a> goes from an empty file to a checked song, and lists every voice, drum and helper.</p>
+  </section>
+</main>
+<footer class="wide"><p>After <a href="https://github.com/soasme/TemporalGameStudio">Temporal Game Studio</a>. <a href="https://github.com/soasme/manyan">Manyan</a> runs and checks the specs, here in your browser.</p></footer>
+<noscript>The studio needs JavaScript. The <a href="guide/">guide</a> does not.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

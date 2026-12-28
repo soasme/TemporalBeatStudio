@@ -1,0 +1,59 @@
+check: broken Low, 5 states
+    [t |-> 1, high |-> FALSE]
+    [t |-> 2, high |-> FALSE]
+    [t |-> 3, high |-> TRUE]
+    is moment 4
+goal: found, 5 states
+    [t |-> 1, high |-> FALSE]
+    [t |-> 2, high |-> FALSE]
+    [t |-> 3, high |-> TRUE]
+    is moment 4
+play: [title |-> "Broken", bpm |-> 120, beat |-> 4, swing |-> 0]
+   1 bell 60x1
+   2 bell 60x1
+   3 bell 60x1
+   4 bell 60x1
+   5 bell 60x1
+   6 bell 60x1
+   7 bell 60x1
+   8 bell 60x1
+   9 bell 60x1
+  10 bell 60x1
+  11 bell 60x1
+  12 bell 60x1
+  13 bell 60x1
+  14 bell 60x1
+  15 bell 60x1
+  16 bell 60x1
+  17 bell 60x1
+  18 bell 60x1
+  19 bell 60x1
+  20 bell 60x1
+  21 bell 60x1
+  22 bell 60x1
+  23 bell 60x1
+  24 bell 60x1
+  25 bell 60x1
+  26 bell 60x1
+  27 bell 60x1
+  28 bell 60x1
+  29 bell 60x1
+  30 bell 60x1
+  31 bell 60x1
+  32 bell 60x1
+  33 bell 60x1
+  34 bell 60x1
+  35 bell 60x1
+  36 bell 60x1
+  37 bell 60x1
+  38 bell 60x1
+  39 bell 60x1
+  40 bell 60x1
+  41 bell 60x1
+  42 bell 60x1
+  43 bell 60x1
+  44 bell 60x1
+  45 bell 60x1
+  46 bell 60x1
+  47 bell 60x1
+  48 bell 60x1

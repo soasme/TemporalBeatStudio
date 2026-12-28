@@ -1,0 +1,2 @@
+check: error: There is no "gong". Use one of "kick", "snare", "clap", "hat", "open", "rim", "tom", "shaker", "crackle"
+play: error: There is no "gong". Use one of "kick", "snare", "clap", "hat", "open", "rim", "tom", "shaker", "crackle"

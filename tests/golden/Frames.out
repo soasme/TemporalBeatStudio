@@ -1,0 +1,50 @@
+check: holds, 6 states
+play: [title |-> "Frames", bpm |-> 90, beat |-> 3, swing |-> 20]
+   1 rest
+   2 bass 40x2
+   3 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+   4 bell 60x1 60%, bell 72x1 72%
+   5 snare 45%, rim
+   6 hat, hat 45%
+   7 rest
+   8 bass 40x2
+   9 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  10 bell 60x1 60%, bell 72x1 72%
+  11 snare 45%, rim
+  12 hat, hat 45%
+  13 rest
+  14 bass 40x2
+  15 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  16 bell 60x1 60%, bell 72x1 72%
+  17 snare 45%, rim
+  18 hat, hat 45%
+  19 rest
+  20 bass 40x2
+  21 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  22 bell 60x1 60%, bell 72x1 72%
+  23 snare 45%, rim
+  24 hat, hat 45%
+  25 rest
+  26 bass 40x2
+  27 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  28 bell 60x1 60%, bell 72x1 72%
+  29 snare 45%, rim
+  30 hat, hat 45%
+  31 rest
+  32 bass 40x2
+  33 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  34 bell 60x1 60%, bell 72x1 72%
+  35 snare 45%, rim
+  36 hat, hat 45%
+  37 rest
+  38 bass 40x2
+  39 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  40 bell 60x1 60%, bell 72x1 72%
+  41 snare 45%, rim
+  42 hat, hat 45%
+  43 rest
+  44 bass 40x2
+  45 pad 48x3 40%, keys 60x1 50% bright 0.8, keys 64x1 50% bright 0.8, kick 30%
+  46 bell 60x1 60%, bell 72x1 72%
+  47 snare 45%, rim
+  48 hat, hat 45%

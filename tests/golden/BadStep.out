@@ -1,0 +1,7 @@
+check: error: Attempted to access index 3 of tuple
+<<60>>
+which is out of bounds.
+That is where t = 3, after 4 moments.
+play: error: Attempted to access index 3 of tuple
+<<60>>
+which is out of bounds.

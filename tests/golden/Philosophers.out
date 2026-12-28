@@ -1,0 +1,55 @@
+check: holds, 2240 states
+goal: found, 178 states
+    [forks |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 2 @@ 3 :> 9 @@ 4 :> 9), step |-> 14]
+    [forks |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 2 @@ 3 :> 9 @@ 4 :> 9), step |-> 15]
+    [forks |-> (0 :> 0 @@ 1 :> 0 @@ 2 :> 2 @@ 3 :> 2 @@ 4 :> 9), step |-> 16]
+    is moment 17
+play: [title |-> "Philosophers", bpm |-> 104, beat |-> 4, swing |-> 12]
+   1 bass 45x7 80%, pad 57x8 50%, pad 64x8 45%, shaker 45%
+   2 rest
+   3 shaker
+   4 shaker 45%
+   5 rim 12%, shaker 45%
+   6 rest
+   7 shaker
+   8 shaker 45%
+   9 bass 41x7 80%, pad 53x8 50%, pad 60x8 45%, rim 24%, shaker 45%
+  10 rest
+  11 shaker
+  12 shaker 45%
+  13 rim 36%, shaker 45%
+  14 rest
+  15 shaker
+  16 shaker 45%
+  17 marimba 65x2 75%, bass 48x7 80%, pad 60x8 50%, pad 67x8 45%, rim 48%, shaker 45%, kick
+  18 rest
+  19 bell 77x6 70%, marimba 65x2 75%, shaker
+  20 shaker 45%
+  21 rim 24%, shaker 45%
+  22 rest
+  23 shaker
+  24 shaker 45%
+  25 bass 43x7 80%, pad 55x8 50%, pad 62x8 45%, rim 36%, shaker 45%
+  26 rest
+  27 shaker
+  28 shaker 45%
+  29 rim 48%, shaker 45%
+  30 rest
+  31 shaker
+  32 shaker 45%
+  33 marimba 65x2 75%, bass 45x7 80%, pad 57x8 50%, pad 64x8 45%, rim 60%, shaker 45%, kick
+  34 rest
+  35 bell 77x6 70%, marimba 65x2 75%, shaker
+  36 shaker 45%
+  37 rim 36%, shaker 45%
+  38 rest
+  39 shaker
+  40 shaker 45%
+  41 bass 41x7 80%, pad 53x8 50%, pad 60x8 45%, rim 48%, shaker 45%
+  42 marimba 64x2 75%
+  43 bell 76x6 70%, marimba 64x2 75%, shaker, kick
+  44 shaker 45%
+  45 rim 24%, shaker 45%
+  46 rest
+  47 shaker
+  48 shaker 45%

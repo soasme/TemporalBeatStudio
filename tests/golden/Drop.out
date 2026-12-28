@@ -1,0 +1,55 @@
+check: holds, 1088 states
+goal: found, 881 states
+    [step |-> 14, bar |-> 0, phase |-> "drop", ready |-> {"bass", "lead", "drums", "chords"}]
+    [step |-> 15, bar |-> 0, phase |-> "drop", ready |-> {"bass", "lead", "drums", "chords"}]
+    [step |-> 0, bar |-> 1, phase |-> "drop", ready |-> {"bass", "lead", "drums", "chords"}]
+    is moment 81
+play: [title |-> "Drop", bpm |-> 122, beat |-> 4, swing |-> 0]
+   1 kick, pad 53x16 80%, pad 57x16 80%, pad 60x16 80%, pad 64x16 80%
+   2 rest
+   3 hat
+   4 rest
+   5 kick
+   6 rest
+   7 hat
+   8 rest
+   9 kick
+  10 rest
+  11 hat
+  12 rest
+  13 kick
+  14 rest
+  15 hat
+  16 rest
+  17 kick, pad 55x16 80%, pad 59x16 80%, pad 62x16 80%, pad 64x16 80%
+  18 rest
+  19 hat
+  20 keys 55x1 50%, keys 59x1 50%, keys 62x1 50%, keys 64x1 50%
+  21 kick
+  22 rest
+  23 hat, keys 55x1 50%, keys 59x1 50%, keys 62x1 50%, keys 64x1 50%
+  24 rest
+  25 kick
+  26 rest
+  27 hat, keys 55x1 50%, keys 59x1 50%, keys 62x1 50%, keys 64x1 50%
+  28 rest
+  29 kick
+  30 rest
+  31 hat
+  32 rest
+  33 kick, pad 57x16 80%, pad 60x16 80%, pad 64x16 80%, pad 67x16 80%, pluck 69x2 70%
+  34 rest
+  35 hat, pluck 72x2 70%
+  36 keys 57x1 50%, keys 60x1 50%, keys 64x1 50%, keys 67x1 50%
+  37 kick, pluck 76x2 70%
+  38 rest
+  39 hat, keys 57x1 50%, keys 60x1 50%, keys 64x1 50%, keys 67x1 50%, pluck 79x2 70%
+  40 rest
+  41 kick, pluck 69x2 70%
+  42 rest
+  43 hat, keys 57x1 50%, keys 60x1 50%, keys 64x1 50%, keys 67x1 50%, pluck 72x2 70%
+  44 rest
+  45 kick
+  46 rest
+  47 hat
+  48 rest

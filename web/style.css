@@ -1,0 +1,50 @@
+@font-face { font-family: Stix; src: url(fonts/stix.woff2); font-display: swap; }
+@font-face { font-family: Stix; src: url(fonts/stix-italic.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Stix; src: url(fonts/stix-bold.woff2); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: Fira; src: url(fonts/fira.woff2); font-display: swap; }
+
+/* The sister of Temporal Game Studio: the same mathematician's serif and raylib's flat colours, on red instead of gold. */
+:root { color-scheme: light dark; --red: #be2137; --gold: #ffcb00; --ink: #17205c; --bg: light-dark(#f5f5f5, #10163f); --text: light-dark(#17205c, #eef0ff);
+  --paper: light-dark(#fff, #182052); --line: light-dark(#c9cbdc, #3b4684); --link: light-dark(#0052ac, #9cc8ff);
+  --serif: Stix, "STIX Two Text", "Cambria Math", Cambria, Georgia, serif; --code: Fira, "Fira Code", ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.5 var(--serif); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; } h3 { font-size: 1.125rem; } h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+a { color: var(--link); } button { font: inherit; color: inherit; cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } header :focus-visible { outline-color: #fff; } [hidden] { display: none !important; }
+.wide { width: min(76rem, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+header { background: var(--red); color: #fff; padding-bottom: 1.25rem; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-top: .8rem; } .bar span { display: flex; gap: 1.25rem; } header a { color: #fff; }
+h1 { font-weight: 400; font-size: clamp(1.6rem, 3.5vw, 2.65rem); line-height: 1.18; letter-spacing: -.01em; margin-top: .5rem; }
+h1 a { text-decoration-thickness: .045em; text-underline-offset: .13em; }
+h1 a[aria-current=true] { background: var(--gold); color: var(--ink); text-decoration: none; padding: 0 .16em; margin-inline: -.05em; }
+#about { max-width: 34rem; min-height: 3em; margin-top: .7rem; }
+canvas { display: block; width: 100%; height: clamp(15rem, 40vh, 26rem); margin-top: .5rem; touch-action: pan-y; }
+#deck { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+#deck button { min-height: 3.25rem; border: 2px solid #fff; background: none; padding: .3rem 1.1rem; font-size: 1.125rem; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#deck #play { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; font-size: 1.375rem; min-width: 7rem; }
+#deck { margin-top: .9rem; } #pads { display: flex; flex: 1 1 100%; gap: .6rem; } #pads:empty { display: none; } #pads button { flex: 1; } #pads button { touch-action: none; border-style: dashed; } #deck #pads button.on { background: #fff; color: var(--red); border-style: solid; }
+#says { flex: 1 1 100%; min-height: 1.5em; }
+@media (min-width: 48rem) { #pads { flex: none; } #deck #pads button { min-width: 7rem; } #says { flex: 1 1 14rem; } }
+main { display: grid; gap: 2rem 3rem; padding-block: 2rem 3rem; }
+section { display: grid; gap: .8rem; align-content: start; }
+@media (min-width: 60rem) { main { grid-template: auto auto 1fr / 19rem minmax(0, 1fr); } #rules { grid-column: 2; grid-row: 1 / span 3; } }
+#numbers label { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; min-height: 2.75rem; }
+#numbers label output { font-weight: 600; } #numbers label input[type=range] { grid-column: 1 / -1; width: 100%; height: 2rem; margin: 0; accent-color: var(--red); }
+#numbers label input[type=checkbox] { width: 1.6rem; height: 1.6rem; accent-color: var(--red); }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; } .row button, .tabs button, #hear { min-height: 2.75rem; padding: .3rem .9rem; background: var(--paper); border: 1px solid var(--text); }
+#check { background: var(--text); color: var(--bg); } #answer { white-space: pre-line; overflow-wrap: anywhere; } #answer:empty { display: none; }
+#hear { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; justify-self: start; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; } .tabs button { border-color: var(--line); font: .9rem var(--code); } .tabs [aria-pressed=true] { background: var(--text); color: var(--bg); }
+.tabs #undo { margin-left: auto; font: inherit; }
+#text { width: 100%; height: min(70vh, 46rem); padding: .9rem; border: 1px solid var(--line); background: var(--paper); color: var(--text); font: 1rem/1.5 var(--code); font-variant-ligatures: none; white-space: pre; overflow: auto; tab-size: 4; resize: vertical; border-radius: 0; }
+@media (min-width: 60rem) { #text { font-size: .875rem; } }
+#wrong { white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.5 var(--code); background: var(--red); color: #fff; padding: .7rem .9rem; } #wrong:empty { display: none; }
+#state { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; margin: 0; font: .875rem/1.6 var(--code); } #state dd { margin: 0; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2.5rem; }
+
+/* the guide */
+.guide { max-width: 46rem; margin: 0 auto; padding-block: 2rem 3rem; } .guide > * + * { margin-top: 1rem; } .guide h1 { font-weight: 600; font-size: 2.25rem; } .guide h2 { margin-top: 2.75rem; font-size: 1.75rem; } .guide h3 { margin: 2rem 0 0; font-size: 1.25rem; }
+.guide pre { background: var(--paper); border: 1px solid var(--line); padding: 1rem 1.2rem; overflow-x: auto; font: .875rem/1.55 var(--code); font-variant-ligatures: none; } .guide code { font-family: var(--code); font-size: .86em; font-variant-ligatures: none; } .guide pre code { font-size: 1em; }
+.guide ul, .guide ol { padding-left: 1.3rem; } .guide li + li { margin-top: .35rem; } .guide table { border-collapse: collapse; width: 100%; } .guide th, .guide td { text-align: left; vertical-align: top; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

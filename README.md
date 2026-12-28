@@ -1,0 +1,94 @@
+# Temporal Beat Studio
+
+**Make music by writing its rules.** Say what may sound next, and play it at once. Change a rule while it plays. Then ask what
+listening cannot tell you: can two notes ever clash, can the music get stuck, and what is the shortest way to the drop?
+
+**[Play it in your browser](https://soasme.github.io/TemporalBeatStudio/)**, with nothing to install.
+
+[![The studio plays Rain, with outlines of the notes that could have been](docs/studio.png)](https://soasme.github.io/TemporalBeatStudio/#rain)
+
+It is the sister of [Temporal Game Studio](https://github.com/soasme/TemporalGameStudio). The rules are written in
+[TLA⁺](https://lamport.azurewebsites.net/tla/tla.html), and [Manyan](https://github.com/soasme/manyan) runs and checks them.
+
+## The idea
+
+```tla
+---- MODULE Hello ----
+EXTENDS Beat
+VARIABLES step, note
+
+Init == step = 0 /\ note = 0
+Next == /\ step' = (step + 1) % 16
+        /\ note' \in {note - 1, note + 1} \cap (-3..6)
+
+Play == << Drum("kick", "x...x...x...x...", step),
+           Note("pluck", Degree(69, Pentatonic, note), 1) >>
+====
+```
+
+- **A state is a moment**, and a step of `Next` is a step of the sequencer. `Play` is what the moment sounds like.
+- **Whatever is left undecided is the improvisation.** When you play, `note' \in {...}` throws the dice. When you check, it is every note there.
+- **The performer is an existential quantifier.** `\E held \in Hands({"open"})` gives you a pad to hold. To the checker it means any performer whatever.
+- **An invariant is a rule of harmony.** A deadlock is silence, and a counterexample is a tune that you can hear.
+
+## The songs
+
+| | | |
+|---|---|---|
+| [Drop](https://soasme.github.io/TemporalBeatStudio/#drop) | house | The drop is a two-phase commit, so nobody drops alone |
+| [Philosophers](https://soasme.github.io/TemporalBeatStudio/#philosophers) | bells | Five notes, B C D E F, whose neighbours clash. Neighbours share a fork, so the lock is the harmony. Turn `Polite` off, check, and hear them fall silent |
+| [Canon](https://soasme.github.io/TemporalBeatStudio/#canon) | counterpoint | The second voice is a queue. Turn `Strict` on, and the checker finds the tune that paints itself into a corner |
+| [Acid](https://soasme.github.io/TemporalBeatStudio/#acid) | acid | A shift register that chance turns over, a bit at a time |
+| [Phase](https://soasme.github.io/TemporalBeatStudio/#phase) | marimbas | One pattern twice, slipping against itself |
+| [Rain](https://soasme.github.io/TemporalBeatStudio/#rain) | slow beat | Chords walk on a graph, and the tune stands on the chord on strong beats |
+
+Their specs are in [songs](songs). [Writing a song](docs/guide.md) goes from an empty file to a song of your own.
+
+## On the command line
+
+With [Node](https://nodejs.org) 22 or newer:
+
+```sh
+npm install -g https://github.com/soasme/TemporalBeatStudio/releases/download/v0.1.0/temporal-beat-studio-0.1.0.tgz
+```
+
+| | |
+|---|---|
+| `tbeat new Mysong` | start a song |
+| `tbeat render Mysong.tla` | perform it into a WAV file. `--seed 7` gives the same performance again, and `--hold open` holds a pad |
+| `tbeat check Mysong.tla` | look at every performance. `--hear` keeps the one that breaks a rule |
+| `tbeat compose Mysong.tla` | keep a shortest performance that gets to `Goal` |
+
+`-o take.mid` makes a MIDI file instead. `tbeat --help` has the rest.
+
+## How it works
+
+1. A small module extends the song and puts the pads that you hold in place of `Hands`. The song itself is not changed or translated.
+2. For every step, Manyan lists the states that can follow, and the studio picks one. A step takes a fraction of a millisecond.
+3. Manyan evaluates `Play` there, and [`sound.js`](src/sound.js) mixes it. The page and `tbeat` have the same mixer, so a saved file is what you heard.
+
+What you play and what is checked are one spec on one evaluator, and a test holds the two to the same states.
+
+## Development
+
+```sh
+npm install
+npm test                # every song, spec, sound, command and example in the documentation
+npm run bless           # writes tests/golden again. Read what changed
+npm run test:browser    # plays the page in Chromium
+npm run test:tlc        # asks TLC the same questions, with Java
+npm run test:mutants    # breaks the code in many ways, and sees that the tests notice
+npm run site            # puts the web site together in site/
+```
+
+| | |
+|---|---|
+| `src/Beat.tla` | the library that songs extend |
+| `src/song.js` | plays and checks a spec |
+| `src/sound.js`, `src/files.js` | the voices and the mixer, WAV and MIDI |
+| `src/tbeat.js` | the command line |
+| `web/` | the page |
+
+## License
+
+[MIT](LICENSE). Manyan is MIT too, and the fonts on the site, STIX Two Text and Fira Code, are under the OFL.

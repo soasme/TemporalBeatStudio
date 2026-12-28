@@ -1,0 +1,4 @@
+check: error: line 6, col 14 to line 6, col 16 of module BadName
+Unknown operator: `foo'.
+play: error: line 6, col 14 to line 6, col 16 of module BadName
+Unknown operator: `foo'.

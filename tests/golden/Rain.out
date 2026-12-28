@@ -1,0 +1,55 @@
+check: holds, 714 states
+goal: found, 697 states
+    [chord |-> "V", tune |-> -3, step |-> 13]
+    [chord |-> "V", tune |-> -4, step |-> 14]
+    [chord |-> "V", tune |-> -4, step |-> 15]
+    is moment 48
+play: [title |-> "Rain", bpm |-> 76, beat |-> 4, swing |-> 22]
+   1 keys 57x7 70%, keys 60x7 70%, keys 64x7 70%, keys 67x7 70%, bass 41x6, bell 79x3 60%, kick, hat
+   2 rest
+   3 hat 45%, crackle 60%
+   4 bell 81x3 42%
+   5 snare, hat
+   6 rest
+   7 bell 82x3 42%, hat 45%, crackle 60%
+   8 bass 53x1 60%, kick 45%, hat 45%
+   9 bell 79x3 60%, hat
+  10 kick
+  11 keys 60x4 50%, keys 64x4 50%, keys 67x4 50%, bass 41x4 85%, kick, hat 45%, crackle 60%
+  12 bell 77x3 42%
+  13 snare, hat
+  14 rest
+  15 bell 81x3 42%, hat 45%, crackle 60%
+  16 rest
+  17 keys 57x7 70%, keys 60x7 70%, keys 62x7 70%, keys 65x7 70%, bass 46x6, bell 74x3 60%, kick, hat
+  18 rest
+  19 hat 45%, crackle 60%
+  20 bell 77x3 42%
+  21 snare, hat
+  22 rest
+  23 bell 79x3 42%, hat 45%, crackle 60%
+  24 bass 58x1 60%, kick 45%, hat 45%
+  25 bell 74x3 60%, hat
+  26 kick
+  27 keys 60x4 50%, keys 62x4 50%, keys 65x4 50%, bass 46x4 85%, kick, hat 45%, crackle 60%
+  28 bell 72x3 42%
+  29 snare, hat
+  30 rest
+  31 bell 76x3 42%, hat 45%, crackle 60%
+  32 rest
+  33 keys 55x7 70%, keys 60x7 70%, keys 64x7 70%, keys 67x7 70%, bass 45x6, bell 79x3 60%, kick, hat
+  34 rest
+  35 hat 45%, crackle 60%
+  36 bell 81x3 42%
+  37 snare, hat
+  38 rest
+  39 bell 77x3 42%, hat 45%, crackle 60%
+  40 bass 57x1 60%, kick 45%, hat 45%
+  41 bell 76x3 60%, hat
+  42 kick
+  43 keys 60x4 50%, keys 64x4 50%, keys 67x4 50%, bass 45x4 85%, kick, hat 45%, crackle 60%
+  44 bell 72x3 42%
+  45 snare, hat
+  46 rest
+  47 bell 76x3 42%, hat 45%, crackle 60%
+  48 rest

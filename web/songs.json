@@ -1,0 +1,9 @@
+[
+  ["Drop", "House. The drop is a two-phase commit: it lands when all four players have said yes, and nobody drops alone."],
+  ["Philosophers", "Five philosophers with five bells. Neighbours would clash, but neighbours share a fork, so the lock keeps the harmony."],
+  ["Canon", "The second voice is a queue behind the first, so every new note has to agree with one played four notes ago."],
+  ["Acid", "Eight bits go round in a shift register. Each time round, chance may turn one over. Hold open for the filter."],
+  ["Phase", "Two marimbas, one pattern. The second keeps slipping a note ahead, and a bell rings wherever they agree."],
+  ["Rain", "Slow and wet. The chords walk on a graph, and the tune must stand on a chord note on every strong beat."],
+  ["Hello", "A small song to start from. Make it yours: whatever you write is kept in this browser."]
+]
