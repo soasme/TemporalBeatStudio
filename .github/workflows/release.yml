@@ -1,4 +1,4 @@
-# A v* tag is tested, gets its notes from CHANGELOG.md, and becomes the web site.
+# A v* tag is tested, goes to npm, gets its notes from CHANGELOG.md, and becomes the web site.
 name: release
 on:
   push:
@@ -8,6 +8,19 @@ permissions:
 jobs:
   test:
     uses: ./.github/workflows/test.yml
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write   # npm trusts this workflow: no token is kept anywhere
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm publish --provenance --access public
   publish:
     needs: test
     runs-on: ubuntu-latest

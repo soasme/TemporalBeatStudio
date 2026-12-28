@@ -1,5 +1,19 @@
 # Changes
 
+## 0.2.0 (28 December 2026)
+
+Temporal Beat Studio 0.2.0: tbeat now saves MP3 and MP4 too, and the web Export keeps all you heard. Make music by writing its rules in TLA+.
+
+npx temporal-beat-studio new Song
+
+https://temporalbeatstudio.julin.ai/
+
+- `tbeat -o` makes an MP3 file, or an MP4 or M4A file of AAC sound, as the ending of the name says.
+- Export no longer saves 15 seconds that nobody heard when it is pressed before Play: it asks for Play.
+- Export keeps a performance of more than four minutes from its beginning.
+- `tbeat` is on npm: `npx temporal-beat-studio` runs it.
+- Manyan 0.37.3.
+
 ## 0.1.0 (28 December 2026)
 
 The first release. A song is one TLA⁺ module. The studio plays it, and a model checker looks at every performance there can be.
