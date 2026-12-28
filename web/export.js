@@ -1,10 +1,9 @@
 // The Worker that makes a file of a performance. tools/site.js puts its encoders into it, and the page loads it when it is wanted.
 // It is given {kind, name, steps}, and posts {done}, from 0 to 1, as it goes, and then {bytes} or {error}.
-import { registerAacEncoder } from "@mediabunny/aac-encoder";
-import { registerMp3Encoder } from "@mediabunny/mp3-encoder";
-import { AudioSample, AudioSampleSource, BufferTarget, CanvasSource, Mp3OutputFormat, Mp4OutputFormat, Output, canEncodeAudio, canEncodeVideo } from "mediabunny";
+import { CanvasSource, canEncodeVideo } from "mediabunny";
+import { encode } from "./encode.js";
 import { midi, wav } from "./files.js";
-import { Mixer, RATE, record, ringing } from "./sound.js";
+import { record } from "./sound.js";
 import { Roll } from "./roll.js";
 
 const WIDTH = 1280, HEIGHT = 720, FPS = 60, BITRATE = 8e6;   // less, and the thin lines tear
@@ -14,6 +13,7 @@ class Film {
   roll = new Roll();
   canvas = new OffscreenCanvas(WIDTH, HEIGHT);
   source = new CanvasSource(this.canvas, { codec: "avc", bitrate: BITRATE });
+  fps = FPS;
   frames = 0;
 
   constructor(name) { this.name = name; }
@@ -46,40 +46,18 @@ class Film {
 
 /** An MP3 file, or an MP4 file with the film. */
 async function encoded(kind, name, steps) {
-  const codec = kind === "mp4" ? "aac" : "mp3";
-  if (!await canEncodeAudio(codec)) (codec === "aac" ? registerAacEncoder : registerMp3Encoder)();
-  const output = new Output({ format: kind === "mp4" ? new Mp4OutputFormat() : new Mp3OutputFormat(), target: new BufferTarget() });
   let film;
   if (kind === "mp4") {
     if (!globalThis.OffscreenCanvas || !await canEncodeVideo("avc", { width: WIDTH, height: HEIGHT, bitrate: BITRATE })) throw new Error("This browser cannot make an MP4 film. Chrome, Edge and Safari can.");
     for (const [file, style, weight] of [["stix", "normal", "400"], ["stix-bold", "normal", "600"]]) self.fonts.add(await new FontFace("Stix", `url(fonts/${file}.woff2)`, { style, weight }).load());
     film = new Film(name);
-    output.addVideoTrack(film.source, { frameRate: FPS });
   }
-  const audio = new AudioSampleSource({ codec, bitrate: 192000 });
-  output.addAudioTrack(audio);
-  await output.start();
-  const mixer = new Mixer(), moments = [];
-  let at = 0;
-  for (const step of steps) {
-    const [left, right] = mixer.step(step), n = left.length, data = new Float32Array(2 * n);
-    data.set(left);
-    data.set(right, n);
-    const sample = new AudioSample({ data, format: "f32-planar", numberOfChannels: 2, sampleRate: RATE, timestamp: at / RATE });
-    await audio.add(sample);
-    sample.close();
-    moments.push({ ...step, at: at / RATE });
-    at += n;
-    await film?.until(at / RATE, moments);
-    self.postMessage({ done: moments.length / steps.length });
-  }
-  await output.finalize();
-  return output.target.buffer;
+  return (await encode(kind, steps, { film, done: (done) => self.postMessage({ done }) })).buffer;
 }
 
 self.onmessage = async ({ data: { kind, name, steps } }) => {
   try {
-    const bytes = kind === "mid" ? midi(steps).buffer : kind === "wav" ? wav(record(steps)).buffer : await encoded(kind, name, ringing(steps));
+    const bytes = kind === "mid" ? midi(steps).buffer : kind === "wav" ? wav(record(steps)).buffer : await encoded(kind, name, steps);
     self.postMessage({ bytes }, [bytes]);
   } catch (e) { self.postMessage({ error: e.message }); }
 };

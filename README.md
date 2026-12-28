@@ -57,17 +57,17 @@ npm install -g soasme/TemporalBeatStudio
 | | |
 |---|---|
 | `tbeat new Mysong` | start a song |
-| `tbeat render Mysong.tla` | perform it into a WAV file. `--seed 7` gives the same performance again, and `--hold open` holds a pad |
+| `tbeat render Mysong.tla` | perform it into a WAV file, or with `-o`, another kind. `--seed 7` gives the same performance again, and `--hold open` holds a pad |
 | `tbeat check Mysong.tla` | look at every performance. `--hear` keeps the one that breaks a rule |
 | `tbeat compose Mysong.tla` | keep a shortest performance that gets to `Goal` |
 
-`-o take.mid` makes a MIDI file instead. `tbeat --help` has the rest.
+`-o take.mp3`, `take.mp4` or `take.m4a` (AAC sound) or `take.mid` (MIDI) makes another kind of file. `tbeat --help` has the rest.
 
 ## How it works
 
 1. A small module extends the song and puts the pads that you hold in place of `Hands`. The song itself is not changed or translated.
 2. For every step, Manyan lists the states that can follow, and the studio picks one. A step takes a fraction of a millisecond.
-3. Manyan evaluates `Play` there, and [`sound.js`](src/sound.js) mixes it. The page and `tbeat` have the same mixer, so a saved file is what you heard. MP3 and MP4 files are made in the browser too, and nothing is sent anywhere.
+3. Manyan evaluates `Play` there, and [`sound.js`](src/sound.js) mixes it. The page and `tbeat` have the same mixer, so a saved file is what you heard. Both make MP3 and MP4 files where they run, and nothing is sent anywhere.
 
 What you play and what is checked are one spec on one evaluator, and a test holds the two to the same states.
 
@@ -87,10 +87,10 @@ npm run site            # puts the web site together in site/
 |---|---|
 | `src/Beat.tla` | the library that songs extend |
 | `src/song.js` | plays and checks a spec |
-| `src/sound.js`, `src/files.js` | the voices and the mixer, WAV and MIDI |
+| `src/sound.js`, `src/files.js`, `src/encode.js` | the voices and the mixer, WAV and MIDI, MP3 and MP4 |
 | `src/tbeat.js` | the command line |
 | `web/` | the page |
 
 ## License
 
-[MIT](LICENSE). Manyan is MIT too. The site also has the fonts STIX Two Text and Fira Code (OFL), and [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL 2.0) with the encoders of LAME and FFmpeg (LGPL) for MP3 and MP4 files.
+[MIT](LICENSE). Manyan is MIT too. MP3 and MP4 files are made with [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL 2.0) and the encoders of LAME and FFmpeg (LGPL). The site also has the fonts STIX Two Text and Fira Code (OFL).

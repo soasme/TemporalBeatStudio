@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tbeat: the studio on the command line.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { midi, wav } from "./files.js";
 import { Song, check, fmt } from "./song.js";
@@ -19,7 +19,7 @@ const HELP = `tbeat, music from TLA+
       --hear                     keep the one that breaks a rule, in Song-broken.wav
   tbeat compose Song.tla         keep a shortest performance that gets to Goal, in Song-goal.wav
 
-  -o FILE    another file. One that ends in .mid is a MIDI file
+  -o FILE    another file. Its end says what kind: .wav, .mp3, .mp4 or .m4a (AAC sound), or .mid (MIDI)
   --timeout 300    the seconds that check and compose may take
   --version
 
@@ -52,9 +52,17 @@ function read(file) {
   return { name: basename(file, ".tla"), tla: readFileSync(file, "utf8"), cfg: existsSync(cfg) ? readFileSync(cfg, "utf8") : "", library: text("Beat.tla") };
 }
 
-function save(moments, about, out) {
+/** What a file is to hold, as its name says. The encoders are loaded only when they are wanted. */
+async function file(out, steps) {
+  const kind = extname(out).slice(1).toLowerCase();
+  if (kind === "mid") return midi(steps);
+  if (["mp3", "mp4", "m4a"].includes(kind)) return (await import("./encode.js")).encode(kind, steps);
+  return wav(record(steps));
+}
+
+async function save(moments, about, out) {
   const steps = moments.map(({ sound }, nth) => ({ sound, about, nth }));
-  writeFileSync(out, out.endsWith(".mid") ? midi(steps) : wav(record(steps)));
+  writeFileSync(out, await file(out, steps));
   console.log(`${out}: ${steps.length} steps, ${(steps.length * stepSeconds(about)).toFixed(1)} seconds`);
 }
 
@@ -79,13 +87,13 @@ async function render(source, at, o) {
   const wrong = steps.findIndex((s) => s.violated.length);
   if (wrong >= 0) console.log(`Step ${wrong + 1} breaks ${steps[wrong].violated.join(", ")}`);
   console.log(`Seed ${seed}`);
-  save(steps, song.about, o.out ?? `${at}.wav`);
+  await save(steps, song.about, o.out ?? `${at}.wav`);
   return 0;
 }
 
 async function ask(source, at, o, goal) {
   const { verdict, violated, distinct, trace } = await check(source, { goal, seconds: whole("timeout", o.timeout, 1) }), all = `${distinct.toLocaleString("en")} states`;
-  const keep = async (out) => { const song = await Song.open(source); song.close(); save(trace, song.about, out); };
+  const keep = async (out) => { const song = await Song.open(source); song.close(); await save(trace, song.about, out); };
   switch (verdict) {
     case "holds": console.log(`Every performance keeps the rules, and none gets stuck: ${all}.`); return 0;
     case "never": console.log(`No performance gets to Goal: ${all}.`); return 1;

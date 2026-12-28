@@ -30,16 +30,16 @@
     "deploy": "sh tools/deploy.sh"
   },
   "dependencies": {
-    "@soasme/manyan": "0.37.2"
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@mediabunny/mp3-encoder": "1.66.8",
+    "@soasme/manyan": "0.37.2",
+    "mediabunny": "1.66.8"
   },
   "devDependencies": {
     "@fontsource/fira-code": "6.0.0",
     "@fontsource/stix-two-text": "6.0.1",
-    "@mediabunny/aac-encoder": "1.66.8",
-    "@mediabunny/mp3-encoder": "1.66.8",
     "esbuild": "0.28.2",
     "marked": "18.4.4",
-    "mediabunny": "1.66.8",
     "playwright-core": "1.66.1"
   }
 }
