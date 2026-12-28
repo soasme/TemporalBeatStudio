@@ -2,7 +2,7 @@
 
 A song is a [TLA⁺](https://lamport.azurewebsites.net/tla/tla.html) module that says three things: how the music begins (`Init`),
 what may come next (`Next`), and what each moment sounds like (`Play`). This page starts from an empty file and ends with a song
-that the checker has gone through. To follow it, open Hello in [the studio](https://soasme.github.io/TemporalBeatStudio/#hello), clear it, and write.
+that the checker has gone through. To follow it, open Hello in [the studio](https://temporalbeatstudio.julin.ai/#hello), clear it, and write.
 
 ## A beat
 

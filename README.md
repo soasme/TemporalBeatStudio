@@ -3,9 +3,9 @@
 **Make music by writing its rules.** Say what may sound next, and play it at once. Change a rule while it plays. Then ask what
 listening cannot tell you: can two notes ever clash, can the music get stuck, and what is the shortest way to the drop?
 
-**[Play it in your browser](https://soasme.github.io/TemporalBeatStudio/)**, with nothing to install.
+**[Play it in your browser](https://temporalbeatstudio.julin.ai/)**, with nothing to install.
 
-[![The studio plays Rain, with outlines of the notes that could have been](docs/studio.png)](https://soasme.github.io/TemporalBeatStudio/#rain)
+[![The studio plays Rain, with outlines of the notes that could have been](docs/studio.png)](https://temporalbeatstudio.julin.ai/#rain)
 
 It is the sister of [Temporal Game Studio](https://github.com/soasme/TemporalGameStudio). The rules are written in
 [TLA⁺](https://lamport.azurewebsites.net/tla/tla.html), and [Manyan](https://github.com/soasme/manyan) runs and checks them.
@@ -35,12 +35,12 @@ Play == << Drum("kick", "x...x...x...x...", step),
 
 | | | |
 |---|---|---|
-| [Drop](https://soasme.github.io/TemporalBeatStudio/#drop) | house | The drop is a two-phase commit, so nobody drops alone |
-| [Philosophers](https://soasme.github.io/TemporalBeatStudio/#philosophers) | bells | Five notes, B C D E F, whose neighbours clash. Neighbours share a fork, so the lock is the harmony. Turn `Polite` off, check, and hear them fall silent |
-| [Canon](https://soasme.github.io/TemporalBeatStudio/#canon) | counterpoint | The second voice is a queue. Turn `Strict` on, and the checker finds the tune that paints itself into a corner |
-| [Acid](https://soasme.github.io/TemporalBeatStudio/#acid) | acid | A shift register that chance turns over, a bit at a time |
-| [Phase](https://soasme.github.io/TemporalBeatStudio/#phase) | marimbas | One pattern twice, slipping against itself |
-| [Rain](https://soasme.github.io/TemporalBeatStudio/#rain) | slow beat | Chords walk on a graph, and the tune stands on the chord on strong beats |
+| [Drop](https://temporalbeatstudio.julin.ai/#drop) | house | The drop is a two-phase commit, so nobody drops alone |
+| [Philosophers](https://temporalbeatstudio.julin.ai/#philosophers) | bells | Five notes, B C D E F, whose neighbours clash. Neighbours share a fork, so the lock is the harmony. Turn `Polite` off, check, and hear them fall silent |
+| [Canon](https://temporalbeatstudio.julin.ai/#canon) | counterpoint | The second voice is a queue. Turn `Strict` on, and the checker finds the tune that paints itself into a corner |
+| [Acid](https://temporalbeatstudio.julin.ai/#acid) | acid | A shift register that chance turns over, a bit at a time |
+| [Phase](https://temporalbeatstudio.julin.ai/#phase) | marimbas | One pattern twice, slipping against itself |
+| [Rain](https://temporalbeatstudio.julin.ai/#rain) | slow beat | Chords walk on a graph, and the tune stands on the chord on strong beats |
 
 Their specs are in [songs](songs). [Writing a song](docs/guide.md) goes from an empty file to a song of your own.
 

@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/soasme/TemporalBeatStudio.git" },
-  "homepage": "https://soasme.github.io/TemporalBeatStudio/",
+  "homepage": "https://temporalbeatstudio.julin.ai/",
   "bin": { "tbeat": "src/tbeat.js" },
   "files": ["src", "songs/Hello.tla", "songs/Hello.cfg"],
   "engines": { "node": ">=22" },

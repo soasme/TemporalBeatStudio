@@ -23,4 +23,5 @@ write("songs.js", `export const LIBRARY = ${JSON.stringify(text("src/Beat.tla"))
 
 const guide = marked.parse(text("docs/guide.md")).replaceAll('href="../', `href="${REPO}`);
 write("guide/index.html", text("web/guide.html").replace("{{guide}}", () => guide));
+write("CNAME", `${new URL(JSON.parse(text("package.json")).homepage).host}\n`);
 console.log("site/ is ready. To see it: npx serve site");
