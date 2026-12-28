@@ -1,0 +1,33 @@
+# A v* tag is tested, gets its notes from CHANGELOG.md, and becomes the web site.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: test "v$(node src/tbeat.js --version)" = "$GITHUB_REF_NAME"
+      - run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+      - run: |
+          npm run site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm run deploy
