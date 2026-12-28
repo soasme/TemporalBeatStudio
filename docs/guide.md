@@ -116,6 +116,11 @@ Next  == /\ step' = (step + 1) % 16
 `Song` may set `bpm` (from 20 to 400, or else 120), `beat`, the number of steps in a beat (from 1 to 16, or else 4), and `swing`, how late every second step
 comes, in percent of a step (from 0 to 75, or else 0).
 
+## Keeping it
+
+Export makes a file of what the roll has shown: an MP4 film of it with its sound, an MP3 or WAV of the sound, or the notes as MIDI. An MP4 needs a browser that can
+encode H.264, as Chrome, Edge and Safari can.
+
 ## Ideas that work
 
 - **Give the music a clock that comes round**, as `(step + 1) % 16` does. A counter that only grows gives the checker no end of states.

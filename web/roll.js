@@ -1,5 +1,5 @@
 // The picture: a roll of what was played, and in outline of what could have been.
-import { DRUMS, events } from "./sound.js";
+import { DRUMS, events, stepSeconds } from "./sound.js";
 
 const GOLD = "#ffcb00", WHITE = "#ffffff";
 const COLOUR = { bass: "#17205c", acid: GOLD, keys: "#8fd0ff", pad: "#e0677a", pluck: GOLD, bell: WHITE, marimba: "#ffb08a", lead: WHITE };
@@ -14,33 +14,25 @@ function shown(moment) {
   return seen.get(moment);
 }
 
-/** Draws the player's moments on the canvas, for as long as the page is open. */
-export function roll(canvas, player) {
-  const g = canvas.getContext("2d");
-  let W = 0, H = 0, low = 40, high = 90;
-  new ResizeObserver(() => {
-    const dots = devicePixelRatio || 1;
-    [W, H] = [canvas.clientWidth, canvas.clientHeight];
-    [canvas.width, canvas.height] = [W * dots, H * dots];
-    g.scale(dots, dots);
-  }).observe(canvas);
-
-  const draw = () => {
-    requestAnimationFrame(draw);
-    g.clearRect(0, 0, W, H);
-    if (!W || !player.moments.length) return;
-    const { bpm, beat } = player.about(), now = player.now(), quarter = 60 / bpm;
+export class Roll {
+  /** Draws, W wide and H high, the moments as they are at a time. Each has its time, `at`. */
+  draw(g, W, H, { moments: all, now }) {
+    const latest = all.findLast((m) => m.at <= now + 0.01);
+    if (!latest) return;
+    const { bpm, beat } = latest.about, quarter = 60 / bpm;
     const head = Math.round(W * 0.78), wide = Math.max(26, Math.min(74, W / 12)) / Math.max(0.35, quarter), x = (t) => head + (t - now) * wide;
-    const moments = player.moments.filter((m) => m.at <= now + 0.01 && x(m.at) > -W * 0.6);
+    const moments = all.filter((m) => m.at <= now + 0.01 && x(m.at) > -W * 0.6);
     if (!moments.length) return;
 
     // The pitches there are fill the height, and the drums have the foot of it.
-    const pitches = moments.flatMap((m) => shown(m).notes.map((e) => e.pitch)), floor = H - Math.min(76, H * 0.24) - 14, top = 26;
+    const pitches = moments.flatMap((m) => [...shown(m).notes, ...shown(m).ghosts].map((e) => e.pitch)), floor = H - Math.min(76, H * 0.24) - 14, top = 26;
     if (pitches.length) {
       const least = Math.min(...pitches) - 2, most = Math.max(...pitches) + 3;
-      low += (Math.min(least, most - 24) - low) * 0.08;
-      high += (Math.max(most, least + 24) - high) * 0.08;
+      const [low, high] = [Math.min(least, most - 24), Math.max(most, least + 24)];
+      this.low = (this.low ?? low) * 0.92 + low * 0.08;   // it gets there little by little
+      this.high = (this.high ?? high) * 0.92 + high * 0.08;
     }
+    const { low = 40, high = 90 } = this;
     const tall = Math.max(4, Math.min(13, (floor - top) / (high - low))), y = (pitch) => floor - (pitch - low) / (high - low) * (floor - top);
 
     for (const m of moments) if (m.nth % beat === 0) {
@@ -50,11 +42,11 @@ export function roll(canvas, player) {
     g.strokeStyle = WHITE;
     for (const m of moments) {
       g.globalAlpha = Math.max(0.12, 0.75 - (now - m.at) * 0.16);
-      for (const e of shown(m).ghosts) g.strokeRect(x(m.at) + 0.5, y(e.pitch) - tall / 2 + 0.5, Math.max(5, Math.min(e.steps, 4) * m.each * wide - 3), tall - 1);
+      for (const e of shown(m).ghosts) g.strokeRect(x(m.at) + 0.5, y(e.pitch) - tall / 2 + 0.5, Math.max(5, Math.min(e.steps, 4) * stepSeconds(m.about) * wide - 3), tall - 1);
     }
     for (const under of [true, false]) for (const m of moments) for (const e of shown(m).notes) {   // long notes lie under the others
       if (["pad", "bass"].includes(e.who) !== under) continue;
-      const age = now - m.at, long = e.steps * m.each, grown = age < long ? 2 * Math.exp(-age / 0.12) : 0;
+      const age = now - m.at, long = e.steps * stepSeconds(m.about), grown = age < long ? 2 * Math.exp(-age / 0.12) : 0;
       g.globalAlpha = 0.35 + 0.65 * Math.min(1, e.volume);
       g.fillStyle = COLOUR[e.who];
       g.fillRect(x(m.at), y(e.pitch) - tall / 2 - grown, Math.max(4, Math.min(long, age) * wide - 2), tall + 2 * grown);
@@ -78,6 +70,23 @@ export function roll(canvas, player) {
       g.fillStyle = WHITE;
       g.fillText(`${choice.ways} ways to go on`, head - 6, 14);
     }
+  }
+}
+
+/** Shows a player's moments on a canvas, for as long as the page is open. */
+export function show(canvas, player) {
+  const g = canvas.getContext("2d"), roll = new Roll();
+  let W = 0, H = 0;
+  new ResizeObserver(() => {
+    const dots = devicePixelRatio || 1;
+    [W, H] = [canvas.clientWidth, canvas.clientHeight];
+    [canvas.width, canvas.height] = [W * dots, H * dots];
+    g.scale(dots, dots);
+  }).observe(canvas);
+  const draw = () => {
+    requestAnimationFrame(draw);
+    g.clearRect(0, 0, W, H);
+    if (W) roll.draw(g, W, H, { moments: player.moments, now: player.now() });
   };
   draw();
 }

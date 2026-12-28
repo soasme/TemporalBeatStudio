@@ -7,6 +7,8 @@ listening cannot tell you: can two notes ever clash, can the music get stuck, an
 
 [![The studio plays Rain, with outlines of the notes that could have been](docs/studio.png)](https://temporalbeatstudio.julin.ai/#rain)
 
+Export keeps what you heard as an MP4 film of the picture above with its sound, or as MP3, WAV or MIDI.
+
 It is the sister of [Temporal Game Studio](https://github.com/soasme/TemporalGameStudio). The rules are written in
 [TLA⁺](https://lamport.azurewebsites.net/tla/tla.html), and [Manyan](https://github.com/soasme/manyan) runs and checks them.
 
@@ -65,7 +67,7 @@ npm install -g soasme/TemporalBeatStudio
 
 1. A small module extends the song and puts the pads that you hold in place of `Hands`. The song itself is not changed or translated.
 2. For every step, Manyan lists the states that can follow, and the studio picks one. A step takes a fraction of a millisecond.
-3. Manyan evaluates `Play` there, and [`sound.js`](src/sound.js) mixes it. The page and `tbeat` have the same mixer, so a saved file is what you heard.
+3. Manyan evaluates `Play` there, and [`sound.js`](src/sound.js) mixes it. The page and `tbeat` have the same mixer, so a saved file is what you heard. MP3 and MP4 files are made in the browser too, and nothing is sent anywhere.
 
 What you play and what is checked are one spec on one evaluator, and a test holds the two to the same states.
 
@@ -91,4 +93,4 @@ npm run site            # puts the web site together in site/
 
 ## License
 
-[MIT](LICENSE). Manyan is MIT too, and the fonts on the site, STIX Two Text and Fira Code, are under the OFL.
+[MIT](LICENSE). Manyan is MIT too. The site also has the fonts STIX Two Text and Fira Code (OFL), and [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL 2.0) with the encoders of LAME and FFmpeg (LGPL) for MP3 and MP4 files.

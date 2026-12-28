@@ -1,8 +1,8 @@
 // Plays the studio in Chrome, on a phone's screen and on a desk's: npm run test:browser
-// It needs playwright's own Chromium (npx playwright-core install chromium), or CHROME=/path/to/chrome.
+// With CHROME=/path/to/chrome, or Chrome where Linux has it, or else playwright's own Chromium (npx playwright-core install chromium), which cannot make an MP4.
 // With SHOT=docs/studio.png it takes the picture for the README.
 import assert from "node:assert/strict";
-import { createReadStream, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname } from "node:path";
 import { chromium } from "playwright-core";
@@ -17,7 +17,7 @@ const server = createServer((q, r) => {
 }).listen(0, "127.0.0.1");
 await new Promise((ok) => server.once("listening", ok));
 const url = `http://127.0.0.1:${server.address().port}/beat/`;
-const chrome = await chromium.launch({ executablePath: process.env.CHROME });
+const chrome = await chromium.launch({ executablePath: process.env.CHROME ?? ["/usr/bin/google-chrome"].find((f) => existsSync(f)) });
 
 for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]) {
   const page = await chrome.newPage({ viewport: { width, height } }), wrong = [];
@@ -34,8 +34,21 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
   const says = (id, text) => page.waitForFunction(([id, text]) => document.getElementById(id).textContent.includes(text), [id, text]);
   const choose = async (name) => { await page.click(`#songs a:text-is("${name}")`); await page.waitForSelector(`#songs a[aria-current=true]:text-is("${name}")`); await page.waitForSelector("#play:enabled"); };
 
+  /** How many pixels of a canvas or a film are bluer than red, as only the notes of bass and keys are. */
+  const blue = (from, time) => page.evaluate(async ([from, time]) => {
+    let source = document.querySelector(from);
+    if (time) { const v = Object.assign(document.createElement("video"), { src: source.href, muted: true }); await new Promise((ok) => { v.onloadeddata = ok; }); v.currentTime = time; await new Promise((ok) => { v.onseeked = ok; }); source = v; }
+    const c = new OffscreenCanvas(source.videoWidth ?? source.width, source.videoHeight ?? source.height), g = c.getContext("2d");
+    g.drawImage(source, 0, 0);
+    const { data } = g.getImageData(0, c.height * 0.2, c.width, c.height * 0.8);
+    let n = 0;
+    for (let i = 0; i < data.length; i += 4) n += data[i + 3] > 99 && data[i + 2] > data[i] + 30;
+    return n;
+  }, [from, time]);
+
   await page.goto(url);
   await says("says", "One of its performances");
+  assert(await blue("#roll") > 500, "the roll shows no notes");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "wider than the screen");
 
   await page.click("#play");   // and it plays on, whatever song is chosen
@@ -79,8 +92,16 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
   await page.dispatchEvent("#pads button:text-is('open')", "keydown", { key: "Enter" });
   await page.waitForFunction(() => /cut[34]/.test(document.getElementById("state").textContent));
   await page.dispatchEvent("#pads button:text-is('open')", "keyup", { key: "Enter" });
-  await page.click("#play");
+
+  // Export stops the music, which then goes on from there.
+  await page.click("#export");
   await says("play", "Play");
+  await says("h-export", "seconds of Acid");
+  await page.click("#close");
+  await page.click("#play");
+  await page.evaluate(() => { heard.length = 0; });
+  await page.waitForFunction(() => heard.length > 4);
+  await page.click("#play");
 
   // The philosophers turn stubborn, and the music stops.
   await choose("Philosophers");
@@ -93,11 +114,32 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
   await page.click("#undo");
   await page.click("#compose");
   await says("answer", "Goal is 16 steps away");
-  for (const kind of ["wav", "mid"]) {
-    const [file] = await Promise.all([page.waitForEvent("download"), page.click(`#${kind}`)]);
+
+  // Every kind of file, of what the roll shows.
+  await page.click("#export");
+  const seconds = Number(/Export (\d+) seconds of Philosophers/.exec(await page.innerText("#h-export"))[1]) + 3;
+  for (const [kind, begins] of Object.entries({ wav: /^RIFF/, mid: /^MThd/, mp3: /^(ID3|\xff[\xe2-\xff])/, mp4: /^....ftyp/s })) {
+    const saved = page.waitForEvent("download", { timeout: 120000 });
+    await page.click(`[data-kind=${kind}]`);
+    if (kind === "mp4" && await page.waitForFunction(() => /ready|cannot/.test(document.getElementById("kept").textContent) && document.getElementById("kept").textContent, null, { timeout: 120000 }).then((t) => t.jsonValue()).then((t) => t.includes("cannot"))) {
+      saved.catch(() => {});
+      console.log(`${device}: no MP4, as this browser has no H.264 encoder`);
+      continue;
+    }
+    const file = await saved, path = await file.path();
     assert.equal(file.suggestedFilename(), `Philosophers.${kind}`);
-    assert.equal(readFileSync(await file.path()).subarray(0, 4).toString("latin1"), kind === "wav" ? "RIFF" : "MThd");
+    assert.match(readFileSync(path).subarray(0, 12).toString("latin1"), begins);
+    if (process.env.SHOTS) await file.saveAs(`${process.env.SHOTS}/${device}.${kind}`);
+    if (!/mp[34]/.test(kind)) continue;
+    // The browser itself reads it back.
+    const length = await page.evaluate(async ([kind, url]) => { const v = document.createElement(kind === "mp4" ? "video" : "audio"); v.src = url; await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(v.error); }); return [v.duration, v.videoWidth, v.videoHeight]; }, [kind, await page.getAttribute("#kept a", "href")]);
+    assert(Math.abs(length[0] - seconds) < 1.5, `${kind}: ${length} for ${seconds} seconds`);
+    if (kind === "mp4") { assert.deepEqual(length.slice(1), [1280, 720]); assert(await blue("#kept a", 8) > 500, "the film shows no notes"); }
   }
+  await page.click("[data-kind=mp3]");
+  await page.click("#close");
+  await says("kept", "Cancelled");
+  await page.click("#close");
 
   if (process.env.SHOT && device === "desk") {
     await page.setViewportSize({ width: 1200, height: 630 });

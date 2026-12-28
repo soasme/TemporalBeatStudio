@@ -2,8 +2,8 @@
 import { LIBRARY, SONGS } from "./songs.js";
 import { Song, check, fmt, padsOf } from "./song.js";
 import { stepSeconds } from "./sound.js";
-import { Mixing, Player } from "./player.js";
-import { roll } from "./roll.js";
+import { Player } from "./player.js";
+import { show as showRoll } from "./roll.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, props, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
@@ -93,11 +93,8 @@ async function play() {
   show("says", trace ? trace.start : padsOf(page.tla).length ? "Hold a pad to change what may come next." : "Every time is different.");
 }
 function stop() { player.stop(); buttons(); }
-const ready = (well) => { for (const b of ["play", "check", "compose"]) $(b).disabled = !well; };
-function buttons() {
-  show("play", player.playing ? "Stop" : "Play");
-  for (const b of ["wav", "mid"]) $(b).disabled = !begun && !player.moments.length;
-}
+const ready = (well) => { for (const b of ["play", "export", "check", "compose"]) $(b).disabled = !well; };
+const buttons = () => show("play", player.playing ? "Stop" : "Play");
 
 $("play").onclick = () => (player.playing ? (stop(), show("says", "Stopped. Play goes on from here.")) : play());
 $("again").onclick = async () => {
@@ -249,22 +246,51 @@ $("hear").onclick = async () => {
   await play();
 };
 
-// --- keeping it
+// --- a file of what was heard
 
-async function keep(kind) {
-  const sounds = player.moments.map((m) => m.sound), about = player.about(), mixing = new Mixing(), time = Math.round(sounds.length * stepSeconds(about));
-  $(kind).disabled = true;
-  show("kept", `Mixing ${time} seconds…`);
-  try {
-    const url = URL.createObjectURL(new Blob([await mixing.do(kind, { sounds, about })], { type: kind === "wav" ? "audio/wav" : "audio/midi" }));
-    make("a", { href: url, download: `${page.name}.${kind}` }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    show("kept", `${page.name}.${kind} has the last ${time} seconds.`);
-  } catch (e) { show("kept", e.message); }
-  mixing.close();
-  $(kind).disabled = false;
+let maker = null;   // the Worker, while it makes one
+function finish(text, ...more) {
+  maker?.terminate();
+  maker = null;
+  $("done").hidden = true;
+  $("close").textContent = "Close";
+  for (const b of $("kinds").children) b.disabled = false;
+  $("kept").replaceChildren(text, ...more);
 }
-for (const kind of ["wav", "mid"]) $(kind).onclick = () => keep(kind);
+$("export").onclick = () => {
+  if (!player.moments.length) return;   // nothing has sounded yet
+  if (player.playing) { stop(); show("says", "Stopped. Play goes on from here."); }
+  const time = Math.round(player.moments.reduce((sum, m) => sum + stepSeconds(m.about), 0));
+  show("h-export", `Export ${time} seconds of ${page.name}`);
+  finish("");
+  $("exporting").showModal();
+};
+$("kinds").onclick = (e) => {
+  const kind = e.target.closest("button")?.dataset.kind, file = `${page.name}.${kind}`;
+  if (!kind || maker) return;
+  maker = new Worker(new URL("export.js", import.meta.url), { type: "module" });
+  for (const b of $("kinds").children) b.disabled = true;
+  $("close").textContent = "Cancel";
+  $("done").removeAttribute("value");
+  $("done").hidden = false;
+  show("kept", `Making ${file}…`);
+  maker.onmessage = ({ data: { done, bytes, error } }) => {
+    if (done !== undefined) { $("done").value = done; return; }
+    if (error) return finish(error);
+    const type = { mp4: "video/mp4", mp3: "audio/mpeg", wav: "audio/wav", mid: "audio/midi" }[kind];
+    const link = make("a", { href: URL.createObjectURL(new Blob([bytes], { type })), download: file }, "Save it again");
+    finish(`${file} is ready. `, link);
+    link.click();
+  };
+  maker.onerror = (e) => finish(e.message || "The exporter could not be loaded.");
+  maker.postMessage({ kind, name: page.name, steps: player.moments.map(({ sound, ghosts, ways, about, nth }) => ({ sound, ghosts, ways, about, nth })) });
+};
+$("close").onclick = () => (maker ? finish("Cancelled.") : $("exporting").close());
+$("exporting").onclose = () => {
+  if (maker) finish("");
+  const link = $("kept").querySelector("a");
+  if (link) URL.revokeObjectURL(link.href);
+};
 
 // --- and begin
 
@@ -275,5 +301,5 @@ setInterval(() => {   // the state that is heard now
   shownState = state;
   $("state").replaceChildren(...Object.entries(state).flatMap(([k, v]) => [make("dt", {}, k), make("dd", {}, fmt(v))]));
 }, 50);
-roll($("roll"), player);
+showRoll($("roll"), player);
 open(wanted() ?? pages[0]);

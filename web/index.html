@@ -22,6 +22,7 @@
   <div class="wide" id="deck">
     <button type="button" id="play" disabled>Play</button>
     <button type="button" id="again" disabled>Start again</button>
+    <button type="button" id="export" disabled>Export</button>
     <span id="pads"></span>
     <p id="says" role="status">Loading the checker…</p>
   </div>
@@ -34,10 +35,6 @@
     <div class="row"><button type="button" id="check" disabled>Check every performance</button><button type="button" id="compose" disabled>Compose a way to Goal</button></div>
     <p id="answer" role="status"></p><button type="button" id="hear" hidden>Hear it</button>
   </section>
-  <section aria-labelledby="h-keep"><h2 id="h-keep">Keep what you heard</h2>
-    <div class="row"><button type="button" id="wav" disabled>Save as WAV</button><button type="button" id="mid" disabled>Save as MIDI</button></div>
-    <p id="kept" role="status"></p>
-  </section>
 
   <section id="rules" aria-labelledby="h-rules"><h2 id="h-rules">Change the rules while it plays</h2>
     <p>A state is a moment, <i>Next</i> is a step of the sequencer, and <i>Play</i> says what begins to sound. What the rules leave open is up to chance.</p>
@@ -49,6 +46,18 @@
     <p>The <a href="guide/">guide</a> goes from an empty file to a checked song, and lists every voice, drum and helper.</p>
   </section>
 </main>
+<dialog id="exporting" aria-labelledby="h-export">
+  <h2 id="h-export">Export</h2>
+  <div id="kinds">
+    <button type="button" data-kind="mp4"><b>MP4</b> the roll as a film, and its sound</button>
+    <button type="button" data-kind="mp3"><b>MP3</b> the sound, in a small file</button>
+    <button type="button" data-kind="wav"><b>WAV</b> the sound, just as mixed</button>
+    <button type="button" data-kind="mid"><b>MIDI</b> the notes, for another studio</button>
+  </div>
+  <progress id="done" aria-label="How much is done" hidden></progress>
+  <p id="kept" role="status"></p>
+  <button type="button" id="close">Close</button>
+</dialog>
 <footer class="wide"><p>After <a href="https://github.com/soasme/TemporalGameStudio">Temporal Game Studio</a>. <a href="https://github.com/soasme/manyan">Manyan</a> runs and checks the specs, here in your browser.</p></footer>
 <noscript>The studio needs JavaScript. The <a href="guide/">guide</a> does not.</noscript>
 <script type="module" src="app.js"></script>

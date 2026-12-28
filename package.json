@@ -4,11 +4,22 @@
   "description": "Make music by writing its rules: a sequencer whose songs are TLA+ specs, played and model checked.",
   "type": "module",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/soasme/TemporalBeatStudio.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soasme/TemporalBeatStudio.git"
+  },
   "homepage": "https://temporalbeatstudio.julin.ai/",
-  "bin": { "tbeat": "src/tbeat.js" },
-  "files": ["src", "songs/Hello.tla", "songs/Hello.cfg"],
-  "engines": { "node": ">=22" },
+  "bin": {
+    "tbeat": "src/tbeat.js"
+  },
+  "files": [
+    "src",
+    "songs/Hello.tla",
+    "songs/Hello.cfg"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test tests/*.test.js",
     "bless": "BLESS=1 node --test tests/golden.test.js",
@@ -18,6 +29,17 @@
     "site": "node tools/site.js",
     "deploy": "sh tools/deploy.sh"
   },
-  "dependencies": { "@soasme/manyan": "0.37.2" },
-  "devDependencies": { "@fontsource/fira-code": "6.0.0", "@fontsource/stix-two-text": "6.0.1", "marked": "18.4.4", "playwright-core": "1.66.1" }
+  "dependencies": {
+    "@soasme/manyan": "0.37.2"
+  },
+  "devDependencies": {
+    "@fontsource/fira-code": "6.0.0",
+    "@fontsource/stix-two-text": "6.0.1",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@mediabunny/mp3-encoder": "1.66.8",
+    "esbuild": "0.28.2",
+    "marked": "18.4.4",
+    "mediabunny": "1.66.8",
+    "playwright-core": "1.66.1"
+  }
 }

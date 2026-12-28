@@ -52,9 +52,10 @@ function read(file) {
   return { name: basename(file, ".tla"), tla: readFileSync(file, "utf8"), cfg: existsSync(cfg) ? readFileSync(cfg, "utf8") : "", library: text("Beat.tla") };
 }
 
-function save(sounds, about, out) {
-  writeFileSync(out, out.endsWith(".mid") ? midi(sounds, about) : wav(record(sounds, about)));
-  console.log(`${out}: ${sounds.length} steps, ${(sounds.length * stepSeconds(about)).toFixed(1)} seconds`);
+function save(moments, about, out) {
+  const steps = moments.map(({ sound }, nth) => ({ sound, about, nth }));
+  writeFileSync(out, out.endsWith(".mid") ? midi(steps) : wav(record(steps)));
+  console.log(`${out}: ${steps.length} steps, ${(steps.length * stepSeconds(about)).toFixed(1)} seconds`);
 }
 
 function begin(target) {
@@ -78,13 +79,13 @@ async function render(source, at, o) {
   const wrong = steps.findIndex((s) => s.violated.length);
   if (wrong >= 0) console.log(`Step ${wrong + 1} breaks ${steps[wrong].violated.join(", ")}`);
   console.log(`Seed ${seed}`);
-  save(steps.map((s) => s.sound), song.about, o.out ?? `${at}.wav`);
+  save(steps, song.about, o.out ?? `${at}.wav`);
   return 0;
 }
 
 async function ask(source, at, o, goal) {
   const { verdict, violated, distinct, trace } = await check(source, { goal, seconds: whole("timeout", o.timeout, 1) }), all = `${distinct.toLocaleString("en")} states`;
-  const keep = async (out) => { const song = await Song.open(source); song.close(); save(trace.map((s) => s.sound), song.about, out); };
+  const keep = async (out) => { const song = await Song.open(source); song.close(); save(trace, song.about, out); };
   switch (verdict) {
     case "holds": console.log(`Every performance keeps the rules, and none gets stuck: ${all}.`); return 0;
     case "never": console.log(`No performance gets to Goal: ${all}.`); return 1;

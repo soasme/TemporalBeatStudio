@@ -4,24 +4,13 @@ import { RATE, stepSeconds } from "./sound.js";
 const AHEAD = 0.22, HIDDEN = 2.5;   // seconds of sound that are ready before they are heard. A hidden page is woken once a second
 const KEPT = 2048;                  // moments that are remembered
 
-/** A Worker that is given one job after another. */
-export class Mixing {
-  constructor() {
-    this.worker = new Worker(new URL("mixer.js", import.meta.url), { type: "module" });
-    this.asked = [];
-    this.worker.onmessage = ({ data }) => this.asked.shift().resolve(data);
-    this.worker.onerror = (e) => { for (const a of this.asked.splice(0)) a.reject(new Error(e.message || "The mixer could not be loaded")); };
-  }
-  do(job, given) { return new Promise((resolve, reject) => { this.asked.push({ resolve, reject }); this.worker.postMessage({ job, ...given }); }); }
-  close() { this.worker.terminate(); }
-}
-
 export class Player {
-  moments = [];         // {at, each, nth, sound, state, violated, ways, ghosts}
+  moments = [];         // {at, nth, about, sound, state, violated, ways, ghosts}
+  ahead = [];           // those that were ready when it stopped, and are to be heard yet
   playing = false;
   pumping = null;       // while it gets the next moments ready
   until = 0;            // where the picture stands still, when nothing plays
-  mixing = new Mixing();
+  mixer = new Worker(new URL("mixer.js", import.meta.url), { type: "module" });
 
   /** `next` gives a promise of the next moment, or of null, `about` the song's tempo, and `onend` hears that the music is over, or of an error. */
   constructor({ next, about, onend }) {
@@ -38,12 +27,13 @@ export class Player {
 
   /** Shows a performance that nobody hears. */
   show(moments) {
-    const each = stepSeconds(this.about()), end = this.audio?.currentTime ?? 0;
-    this.moments = moments.map((m, nth) => ({ ...m, nth, each, at: end - (moments.length - nth) * each }));
+    const about = this.about(), each = stepSeconds(about), end = this.audio?.currentTime ?? 0;
+    this.moments = moments.map((m, nth) => ({ ...m, nth, about, at: end - (moments.length - nth) * each }));
     this.until = end;
   }
 
-  clear() { this.moments = []; this.mixing.do("begin"); }
+  clear() { this.moments = []; this.ahead = []; this.mixer.postMessage(null); }
+  mix(step) { return new Promise((resolve) => { this.mixer.onmessage = ({ data }) => resolve(data); this.mixer.postMessage(step); }); }   // one at a time
 
   /** To be called from a click, or a browser stays silent. */
   async play() {
@@ -64,7 +54,9 @@ export class Player {
     this.until = this.now();
     this.playing = false;
     this.gain.gain.setTargetAtTime(0, this.audio.currentTime, 0.015);
-    this.moments = this.moments.filter((m) => m.at <= this.until);
+    const heard = this.moments.filter((m) => m.at <= this.until);
+    this.ahead = this.moments.slice(heard.length).concat(this.ahead);
+    this.moments = heard;
   }
 
   pump() {
@@ -74,20 +66,19 @@ export class Player {
   async fill() {
     const { gain } = this, over = () => gain !== this.gain || !this.playing;   // stopped, or even begun again
     while (!over() && this.frame / RATE < this.audio.currentTime + (document.hidden ? HIDDEN : AHEAD)) {
-      const moment = await this.next();
-      if (over()) return;
+      const moment = this.ahead.shift() ?? await this.next(), about = this.about(), nth = moment?.nth ?? (this.moments.at(-1)?.nth ?? -1) + 1;
+      if (over()) { if (moment) this.ahead.push({ ...moment, nth }); return; }
       if (!moment) {
-        for (let i = 0; i < 3 / stepSeconds(this.about()); i++) this.put(await this.mixing.do("step", { sound: [], about: this.about() }), gain);
+        for (let i = 0; i < 3 / stepSeconds(about); i++) this.put(await this.mix({ sound: [], about, nth: nth + i }), gain);
         this.until = this.audio.currentTime + 1.5;
         this.playing = false;
         this.onend();
         return;
       }
-      const about = this.about(), samples = await this.mixing.do("step", { sound: moment.sound, about });
-      if (over()) return;
-      const nth = this.moments.length ? this.moments.at(-1).nth + 1 : 0, at = this.put(samples, gain);
-      this.moments.push({ ...moment, nth, at, each: stepSeconds(about) });
-      if (this.moments.length > KEPT) this.moments.shift();
+      const samples = await this.mix({ sound: moment.sound, about, nth });
+      if (over()) { this.ahead.push({ ...moment, nth }); return; }
+      this.moments.push({ ...moment, nth, about, at: this.put(samples, gain) });
+      if (this.moments.length > KEPT) this.moments.splice(0, 2);   // two, so that the first is still one that no swing holds back
     }
   }
 

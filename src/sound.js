@@ -200,19 +200,17 @@ const lengthOf = (p) => p.tapes[0].samples.length;
 export class Mixer {
   settings = {};
   playing = [];     // {tapes, at, left, right, place, kick}, at < 0 while it has yet to begin
-  late = false;     // every second step waits for the swing
   owed = 0;         // the part of a sample by which steps so far were too short
   push = 0;
   now = 0;
   echo = [new Float32Array(ECHO), new Float32Array(ECHO)];
   room = [room(0), room(23)];
 
-  /** The samples of one step in which `sound` begins, left and right. */
-  step(sound, about) {
+  /** The samples of a step, left and right: `sound` begins in it, `about` has the tempo, and it is the nth of the performance, from 0. */
+  step({ sound, about, nth }) {
     const each = stepSeconds(about), exact = each * RATE + this.owed, n = Math.round(exact);
     this.owed = exact - n;
-    const wait = this.late ? Math.round(about.swing / 100 * each * RATE) : 0;
-    this.late = !this.late;
+    const wait = nth % 2 ? Math.round(about.swing / 100 * each * RATE) : 0;   // every second step waits for the swing
     for (const e of events(sound, this.settings)) {
       const tapes = render(e, each), place = PLACE[e.who], angle = (place.pan + 1) * Math.PI / 4;
       const [left, right] = tapes.length === 2 ? [1, 1] : [Math.cos(angle), Math.sin(angle)];
@@ -254,9 +252,14 @@ export class Mixer {
   }
 }
 
-/** A whole performance, a sound for each step, and three seconds for it to ring. */
-export function record(sounds, about) {
-  const mixer = new Mixer(), rest = Array(Math.ceil(3 / stepSeconds(about))).fill([]);
-  const parts = [...sounds, ...rest].map((s) => mixer.step(s, about)), n = parts.reduce((sum, [left]) => sum + left.length, 0);
+/** The steps, and after them three seconds for the last to ring. */
+export function ringing(steps) {
+  const { about, nth } = steps.at(-1), more = Math.ceil(3 / stepSeconds(about));
+  return [...steps, ...Array.from({ length: more }, (_, i) => ({ sound: [], ghosts: [], about, nth: nth + 1 + i }))];
+}
+
+/** A whole performance, as its samples, left and right. */
+export function record(steps) {
+  const mixer = new Mixer(), parts = ringing(steps).map((s) => mixer.step(s)), n = parts.reduce((sum, [left]) => sum + left.length, 0);
   return [0, 1].map((c) => { const out = new Float32Array(n); let at = 0; for (const p of parts) { out.set(p[c], at); at += p[c].length; } return out; });
 }
