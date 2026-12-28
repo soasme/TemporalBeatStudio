@@ -259,9 +259,9 @@ function finish(text, ...more) {
   $("kept").replaceChildren(text, ...more);
 }
 $("export").onclick = () => {
-  if (!player.moments.length) return;   // nothing has sounded yet
+  if (!player.heard.length) return show("says", "Press Play first. Export keeps what you hear.");
   if (player.playing) { stop(); show("says", "Stopped. Play goes on from here."); }
-  taken = player.moments.map(({ sound, ghosts, ways, about, nth }) => ({ sound, ghosts, ways, about, nth }));
+  taken = player.heard.map(({ sound, ghosts, ways, about, nth }) => ({ sound, ghosts, ways, about, nth }));
   const time = Math.round(taken.reduce((sum, m) => sum + stepSeconds(m.about), 0));
   show("h-export", `Export ${time} seconds of ${page.name}`);
   finish("");
