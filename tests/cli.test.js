@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, before, test } from "node:test";
+import { ALL_FORMATS, BufferSource, Input } from "mediabunny";
 import { at, text } from "./helpers.js";
 
 const root = fileURLToPath(at("")), dir = mkdtempSync(join(tmpdir(), "tbeat ")), work = join(dir, "songs"), windows = process.platform === "win32";
@@ -44,6 +45,18 @@ test("compose goes to Goal, into a MIDI file too", () => {
   assert.equal(r.status, 0, r.err);
   assert.match(r.out, /Goal is 16 steps away/);
   assert.equal(file("goal.mid").toString("latin1", 0, 4), "MThd");
+});
+test("MP3 and MP4 files hold what the WAV does", async () => {
+  const render = (out) => assert.equal(tbeat("render", "Rain", "--steps", "32", "--seed", "1", "-o", out).status, 0);
+  render("take.wav");
+  const seconds = (file("take.wav").length - 44) / 4 / 44100;
+  for (const [out, format, codec] of [["take.mp3", "MP3", "mp3"], ["take.mp4", "MP4", "aac"], ["take.M4A", "MP4", "aac"]]) {
+    render(out);
+    const input = new Input({ source: new BufferSource(file(out)), formats: ALL_FORMATS }), track = await input.getPrimaryAudioTrack();
+    assert.deepEqual([(await input.getFormat()).name, await track.getCodec(), await track.getSampleRate(), await track.getNumberOfChannels()], [format, codec, 44100, 2], out);
+    const length = await input.computeDuration();
+    assert(Math.abs(length - seconds) < 0.1, `${out}: ${length} for ${seconds} seconds`);
+  }
 });
 test("what cannot be done is said on one line, with status 2", () => {
   for (const [args, says] of [[["play", "Rain"], /There is no tbeat play/], [["check"], /takes one song/], [["check", "Rain", "Mine"], /takes one song/], [["check", "Nowhere.tla"], /There is no Nowhere.tla/], [["render", "Rain", "--steps", "x"], /--steps is to be a whole number from 1, not x/],

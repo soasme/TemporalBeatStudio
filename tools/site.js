@@ -12,7 +12,7 @@ rmSync(at("site"), { recursive: true, force: true });
 for (const folder of ["fonts", "guide", "manyan"]) mkdirSync(at(`site/${folder}`), { recursive: true });
 
 for (const f of ["index.html", "style.css", "icon.svg", "app.js", "player.js", "roll.js", "mixer.js", "export.js"]) cpSync(at(`web/${f}`), at(`site/${f}`));
-for (const f of ["song.js", "sound.js", "files.js"]) cpSync(at(`src/${f}`), at(`site/${f}`));
+for (const f of ["song.js", "sound.js", "files.js", "encode.js"]) cpSync(at(`src/${f}`), at(`site/${f}`));
 cpSync(at("node_modules/mediabunny/LICENSE"), at("site/LICENSE.mediabunny"));
 const exporter = fileURLToPath(at("site/export.js"));
 await build({ entryPoints: [exporter], outfile: exporter, allowOverwrite: true, bundle: true, minify: true, format: "esm", target: "es2022", nodePaths: [fileURLToPath(at("node_modules"))], external: ["node:*"], legalComments: "eof", logLevel: "warning" });
