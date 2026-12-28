@@ -49,7 +49,7 @@ Their specs are in [songs](songs). [Writing a song](docs/guide.md) goes from an 
 With [Node](https://nodejs.org) 22 or newer:
 
 ```sh
-npm install -g https://github.com/soasme/TemporalBeatStudio/releases/download/v0.1.0/temporal-beat-studio-0.1.0.tgz
+npm install -g soasme/TemporalBeatStudio
 ```
 
 | | |
