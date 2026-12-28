@@ -118,7 +118,7 @@ async function open(next) {
     const a = make("a", { href: `#${p.name.toLowerCase()}` }, p.name);
     a.setAttribute("aria-current", p === page);
     return i ? [", ", a] : [a];
-  }), " }");
+  }), "\u00a0}");
   show("about", page.about);
   edit("tla"); numbers(); forget();
   const well = await load();
