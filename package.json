@@ -1,6 +1,6 @@
 {
   "name": "temporal-beat-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make music by writing its rules: a sequencer whose songs are TLA+ specs, played and model checked.",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
   "dependencies": {
     "@mediabunny/aac-encoder": "1.66.8",
     "@mediabunny/mp3-encoder": "1.66.8",
-    "@soasme/manyan": "0.37.2",
+    "@soasme/manyan": "0.37.3",
     "mediabunny": "1.66.8"
   },
   "devDependencies": {

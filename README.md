@@ -51,8 +51,10 @@ Their specs are in [songs](songs). [Writing a song](docs/guide.md) goes from an 
 With [Node](https://nodejs.org) 22 or newer:
 
 ```sh
-npm install -g soasme/TemporalBeatStudio
+npm install -g temporal-beat-studio
 ```
+
+Or run it without installing: `npx temporal-beat-studio new Mysong`. `npx -p temporal-beat-studio tbeat new Mysong` works too.
 
 | | |
 |---|---|
