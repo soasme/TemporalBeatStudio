@@ -18,7 +18,6 @@ Follows == [ii  |-> {"V", "iii"}, V |-> {"I", "vi"}, I |-> {"vi", "IV", "ii"},
             vi  |-> {"ii", "IV"}, IV |-> {"V", "iii", "ii"}, iii |-> {"vi", "IV"}]
 Pitch(d) == Degree(77, Major, d)
 Tones(c) == {d \in -4..4 : \E i \in 2..5 : (Pitch(d) - Voicing[c][i]) % 12 = 0}
-Quiet    == 99
 
 Init == chord = "I" /\ tune \in Tones("I") /\ step = 0
 
