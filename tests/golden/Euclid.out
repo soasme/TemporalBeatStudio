@@ -1,0 +1,55 @@
+check: holds, 16 states
+goal: found, 16 states
+    [step |-> 13, count |-> 5, since |-> 0]
+    [step |-> 14, count |-> 5, since |-> 1]
+    [step |-> 15, count |-> 5, since |-> 2]
+    is moment 16
+play: [title |-> "Euclid", bpm |-> 112, beat |-> 4, swing |-> 0]
+   1 marimba 60x2, hat, kick, pad 45x16 50%, pad 52x16 50%
+   2 rest
+   3 hat
+   4 rest
+   5 marimba 63x2, hat, kick
+   6 rest
+   7 hat
+   8 marimba 66x2
+   9 hat, kick
+  10 rest
+  11 marimba 69x2, hat
+  12 rest
+  13 hat, kick
+  14 marimba 72x2
+  15 hat
+  16 rest
+  17 marimba 60x2, hat, kick, pad 45x16 50%, pad 52x16 50%
+  18 rest
+  19 hat
+  20 rest
+  21 marimba 63x2, hat, kick
+  22 rest
+  23 hat
+  24 marimba 66x2
+  25 hat, kick
+  26 rest
+  27 marimba 69x2, hat
+  28 rest
+  29 hat, kick
+  30 marimba 72x2
+  31 hat
+  32 rest
+  33 marimba 60x2, hat, kick, pad 45x16 50%, pad 52x16 50%
+  34 rest
+  35 hat
+  36 rest
+  37 marimba 63x2, hat, kick
+  38 rest
+  39 hat
+  40 marimba 66x2
+  41 hat, kick
+  42 rest
+  43 marimba 69x2, hat
+  44 rest
+  45 hat, kick
+  46 marimba 72x2
+  47 hat
+  48 rest

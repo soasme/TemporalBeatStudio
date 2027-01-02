@@ -1,0 +1,55 @@
+check: holds, 56 states
+goal: found, 29 states
+    [a |-> 2, b |-> 5]
+    [a |-> 3, b |-> 6]
+    [a |-> 4, b |-> 0]
+    is moment 29
+play: [title |-> "Drift", bpm |-> 140, beat |-> 2, swing |-> 0]
+   1 marimba 60x2, marimba 72x2 70%, bass 36x8 60%, crackle
+   2 marimba 64x2, marimba 76x2 70%
+   3 marimba 67x2, marimba 79x2 70%
+   4 marimba 72x2, marimba 84x2 70%
+   5 marimba 76x2, marimba 88x2 70%
+   6 marimba 72x2, marimba 84x2 70%
+   7 marimba 67x2, marimba 79x2 70%
+   8 marimba 64x2, marimba 72x2 70%
+   9 marimba 60x2, marimba 76x2 70%, bass 36x8 60%
+  10 marimba 64x2, marimba 79x2 70%
+  11 marimba 67x2, marimba 84x2 70%
+  12 marimba 72x2, marimba 88x2 70%
+  13 marimba 76x2, marimba 84x2 70%
+  14 marimba 72x2, marimba 79x2 70%
+  15 marimba 67x2, marimba 72x2 70%
+  16 marimba 64x2, marimba 76x2 70%
+  17 marimba 60x2, marimba 79x2 70%, bass 36x8 60%
+  18 marimba 64x2, marimba 84x2 70%
+  19 marimba 67x2, marimba 88x2 70%
+  20 marimba 72x2, marimba 84x2 70%
+  21 marimba 76x2, marimba 79x2 70%
+  22 marimba 72x2, marimba 72x2 70%
+  23 marimba 67x2, marimba 76x2 70%
+  24 marimba 64x2, marimba 79x2 70%
+  25 marimba 60x2, marimba 84x2 70%, bass 36x8 60%
+  26 marimba 64x2, marimba 88x2 70%
+  27 marimba 67x2, marimba 84x2 70%
+  28 marimba 72x2, marimba 79x2 70%
+  29 marimba 76x2, marimba 72x2 70%
+  30 marimba 72x2, marimba 76x2 70%
+  31 marimba 67x2, marimba 79x2 70%
+  32 marimba 64x2, marimba 84x2 70%
+  33 marimba 60x2, marimba 88x2 70%, bass 36x8 60%
+  34 marimba 64x2, marimba 84x2 70%
+  35 marimba 67x2, marimba 79x2 70%
+  36 marimba 72x2, marimba 72x2 70%
+  37 marimba 76x2, marimba 76x2 70%
+  38 marimba 72x2, marimba 79x2 70%
+  39 marimba 67x2, marimba 84x2 70%
+  40 marimba 64x2, marimba 88x2 70%
+  41 marimba 60x2, marimba 84x2 70%, bass 36x8 60%
+  42 marimba 64x2, marimba 79x2 70%
+  43 marimba 67x2, marimba 72x2 70%
+  44 marimba 72x2, marimba 76x2 70%
+  45 marimba 76x2, marimba 79x2 70%
+  46 marimba 72x2, marimba 84x2 70%
+  47 marimba 67x2, marimba 88x2 70%
+  48 marimba 64x2, marimba 84x2 70%

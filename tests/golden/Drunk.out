@@ -1,0 +1,55 @@
+check: holds, 352 states
+goal: found, 59 states
+    [step |-> 3, note |-> 5, run |-> 1]
+    [step |-> 4, note |-> 6, run |-> 1]
+    [step |-> 5, note |-> 7, run |-> 1]
+    is moment 6
+play: [title |-> "Drunk", bpm |-> 120, beat |-> 2, swing |-> 0]
+   1 pluck 68x2, pad 52x8 40%, pad 59x8 40%, kick
+   2 pluck 66x2
+   3 pluck 64x2, hat
+   4 pluck 64x2
+   5 pluck 66x2
+   6 pluck 64x2
+   7 pluck 66x2, hat
+   8 pluck 64x2
+   9 pluck 64x2, pad 52x8 40%, pad 59x8 40%, kick
+  10 pluck 63x2
+  11 pluck 61x2, hat
+  12 pluck 61x2
+  13 pluck 59x2
+  14 pluck 59x2
+  15 pluck 61x2, hat
+  16 pluck 61x2
+  17 pluck 63x2, pad 52x8 40%, pad 59x8 40%, kick
+  18 pluck 63x2
+  19 pluck 64x2, hat
+  20 pluck 66x2
+  21 pluck 68x2
+  22 pluck 66x2
+  23 pluck 66x2, hat
+  24 pluck 64x2
+  25 pluck 64x2, pad 52x8 40%, pad 59x8 40%, kick
+  26 pluck 66x2
+  27 pluck 66x2, hat
+  28 pluck 64x2
+  29 pluck 64x2
+  30 pluck 66x2
+  31 pluck 68x2, hat
+  32 pluck 69x2
+  33 pluck 71x2, pad 52x8 40%, pad 59x8 40%, kick
+  34 pluck 73x2
+  35 pluck 75x2, hat
+  36 pluck 75x2
+  37 pluck 73x2
+  38 pluck 73x2
+  39 pluck 71x2, hat
+  40 pluck 73x2
+  41 pluck 73x2, pad 52x8 40%, pad 59x8 40%, kick
+  42 pluck 71x2
+  43 pluck 73x2, hat
+  44 pluck 71x2
+  45 pluck 69x2
+  46 pluck 71x2
+  47 pluck 73x2, hat
+  48 pluck 73x2

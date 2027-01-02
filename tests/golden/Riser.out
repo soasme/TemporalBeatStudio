@@ -1,0 +1,55 @@
+check: holds, 128 states
+goal: found, 113 states
+    [step |-> 14, energy |-> 6, drop |-> FALSE]
+    [step |-> 15, energy |-> 6, drop |-> FALSE]
+    [step |-> 0, energy |-> 6, drop |-> TRUE]
+    is moment 113
+play: [title |-> "Riser", bpm |-> 128, beat |-> 4, swing |-> 0]
+   1 pad 57x16 50%, pad 64x16 50%
+   2 rest
+   3 hat
+   4 rest
+   5 rest
+   6 rest
+   7 hat
+   8 rest
+   9 rest
+  10 rest
+  11 hat
+  12 rest
+  13 rest
+  14 rest
+  15 hat
+  16 rest
+  17 pad 59x16 50%, pad 66x16 50%, lead 71x4 48%
+  18 rest
+  19 hat
+  20 rest
+  21 lead 72x4 48%
+  22 rest
+  23 hat
+  24 rest
+  25 lead 73x4 48%
+  26 rest
+  27 hat
+  28 rest
+  29 snare, lead 74x4 48%
+  30 rest
+  31 hat
+  32 rest
+  33 pad 61x16 50%, pad 68x16 50%, lead 73x4 56%
+  34 rest
+  35 hat
+  36 rest
+  37 lead 74x4 56%
+  38 rest
+  39 hat
+  40 rest
+  41 snare, lead 75x4 56%
+  42 rest
+  43 hat
+  44 rest
+  45 snare, lead 76x4 56%
+  46 rest
+  47 hat
+  48 rest

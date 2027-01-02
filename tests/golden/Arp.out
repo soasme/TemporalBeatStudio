@@ -1,0 +1,55 @@
+check: holds, 192 states
+goal: found, 64 states
+    [step |-> 13, bar |-> 3, note |-> 55, rising |-> TRUE]
+    [step |-> 14, bar |-> 3, note |-> 59, rising |-> TRUE]
+    [step |-> 15, bar |-> 3, note |-> 59, rising |-> TRUE]
+    is moment 64
+play: [title |-> "Arp", bpm |-> 110, beat |-> 4, swing |-> 12]
+   1 pluck 69x2, pad 57x16 45%, pad 60x16 45%, pad 64x16 45%, bass 33x6, kick
+   2 rest
+   3 pluck 72x2, hat
+   4 rest
+   5 pluck 76x2
+   6 rest
+   7 pluck 81x2, hat
+   8 rest
+   9 pluck 76x2, bass 33x6, kick
+  10 rest
+  11 pluck 72x2, hat
+  12 rest
+  13 pluck 69x2
+  14 rest
+  15 pluck 72x2, hat
+  16 rest
+  17 pluck 74x2, pad 55x16 45%, pad 59x16 45%, pad 62x16 45%, bass 31x6, kick
+  18 rest
+  19 pluck 79x2, hat
+  20 rest
+  21 pluck 74x2
+  22 rest
+  23 pluck 71x2, hat
+  24 rest
+  25 pluck 67x2, bass 31x6, kick
+  26 rest
+  27 pluck 71x2, hat
+  28 rest
+  29 pluck 74x2
+  30 rest
+  31 pluck 79x2, hat
+  32 rest
+  33 pluck 72x2, pad 53x16 45%, pad 57x16 45%, pad 60x16 45%, bass 29x6, kick
+  34 rest
+  35 pluck 69x2, hat
+  36 rest
+  37 pluck 65x2
+  38 rest
+  39 pluck 69x2, hat
+  40 rest
+  41 pluck 72x2, bass 29x6, kick
+  42 rest
+  43 pluck 77x2, hat
+  44 rest
+  45 pluck 72x2
+  46 rest
+  47 pluck 69x2, hat
+  48 rest

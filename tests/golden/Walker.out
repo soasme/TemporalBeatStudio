@@ -1,0 +1,55 @@
+check: holds, 168 states
+goal: found, 166 states
+    [step |-> 61, bass |-> 36]
+    [step |-> 62, bass |-> 36]
+    [step |-> 63, bass |-> 36]
+    is moment 64
+play: [title |-> "Walker", bpm |-> 118, beat |-> 4, swing |-> 28]
+   1 bass 38x4, pad 62x16 40%, pad 69x16 30%, kick, hat
+   2 rest
+   3 hat 45%
+   4 hat
+   5 bass 41x4, snare
+   6 hat 45%
+   7 hat
+   8 rest
+   9 bass 40x4, kick, hat 45%
+  10 hat
+  11 rest
+  12 hat 45%
+  13 bass 41x4, snare, hat
+  14 rest
+  15 hat 45%
+  16 hat
+  17 bass 43x4, pad 67x16 40%, pad 74x16 30%, kick, hat
+  18 rest
+  19 hat 45%
+  20 hat
+  21 bass 41x4, snare
+  22 hat 45%
+  23 hat
+  24 rest
+  25 bass 38x4, kick, hat 45%
+  26 hat
+  27 rest
+  28 hat 45%
+  29 bass 36x4, snare, hat
+  30 rest
+  31 hat 45%
+  32 hat
+  33 bass 36x4, pad 60x16 40%, pad 67x16 30%, kick, hat
+  34 rest
+  35 hat 45%
+  36 hat
+  37 bass 38x4, snare
+  38 hat 45%
+  39 hat
+  40 rest
+  41 bass 40x4, kick, hat 45%
+  42 hat
+  43 rest
+  44 hat 45%
+  45 bass 43x4, snare, hat
+  46 rest
+  47 hat 45%
+  48 hat

@@ -1,0 +1,55 @@
+check: holds, 20 states
+goal: found, 9 states
+    [t |-> 6]
+    [t |-> 7]
+    [t |-> 8]
+    is moment 9
+play: [title |-> "Round", bpm |-> 112, beat |-> 2, swing |-> 0]
+   1 pluck 64x3, bass 40x4, shaker
+   2 pluck 67x3, shaker 45%
+   3 pluck 69x3, shaker
+   4 pluck 71x3, shaker 45%
+   5 pluck 67x3, marimba 64x3, bass 40x4, shaker
+   6 pluck 71x3, marimba 67x3, shaker 45%
+   7 pluck 72x3, marimba 69x3, shaker
+   8 pluck 74x3, marimba 71x3, shaker 45%
+   9 pluck 71x3, marimba 67x3, bell 76x3 70%, bass 40x4, shaker
+  10 pluck 67x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  11 pluck 69x3, marimba 72x3, bell 81x3 70%, shaker
+  12 pluck 67x3, marimba 74x3, bell 83x3 70%, shaker 45%
+  13 pluck 64x3, marimba 71x3, bell 79x3 70%, bass 40x4, shaker
+  14 pluck 67x3, marimba 67x3, bell 83x3 70%, shaker 45%
+  15 pluck 69x3, marimba 69x3, bell 84x3 70%, shaker
+  16 pluck 71x3, marimba 67x3, bell 86x3 70%, shaker 45%
+  17 pluck 67x3, marimba 64x3, bell 83x3 70%, bass 40x4, shaker
+  18 pluck 71x3, marimba 67x3, bell 79x3 70%, shaker 45%
+  19 pluck 72x3, marimba 69x3, bell 81x3 70%, shaker
+  20 pluck 74x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  21 pluck 71x3, marimba 67x3, bell 76x3 70%, bass 40x4, shaker
+  22 pluck 67x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  23 pluck 69x3, marimba 72x3, bell 81x3 70%, shaker
+  24 pluck 67x3, marimba 74x3, bell 83x3 70%, shaker 45%
+  25 pluck 64x3, marimba 71x3, bell 79x3 70%, bass 40x4, shaker
+  26 pluck 67x3, marimba 67x3, bell 83x3 70%, shaker 45%
+  27 pluck 69x3, marimba 69x3, bell 84x3 70%, shaker
+  28 pluck 71x3, marimba 67x3, bell 86x3 70%, shaker 45%
+  29 pluck 67x3, marimba 64x3, bell 83x3 70%, bass 40x4, shaker
+  30 pluck 71x3, marimba 67x3, bell 79x3 70%, shaker 45%
+  31 pluck 72x3, marimba 69x3, bell 81x3 70%, shaker
+  32 pluck 74x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  33 pluck 71x3, marimba 67x3, bell 76x3 70%, bass 40x4, shaker
+  34 pluck 67x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  35 pluck 69x3, marimba 72x3, bell 81x3 70%, shaker
+  36 pluck 67x3, marimba 74x3, bell 83x3 70%, shaker 45%
+  37 pluck 64x3, marimba 71x3, bell 79x3 70%, bass 40x4, shaker
+  38 pluck 67x3, marimba 67x3, bell 83x3 70%, shaker 45%
+  39 pluck 69x3, marimba 69x3, bell 84x3 70%, shaker
+  40 pluck 71x3, marimba 67x3, bell 86x3 70%, shaker 45%
+  41 pluck 67x3, marimba 64x3, bell 83x3 70%, bass 40x4, shaker
+  42 pluck 71x3, marimba 67x3, bell 79x3 70%, shaker 45%
+  43 pluck 72x3, marimba 69x3, bell 81x3 70%, shaker
+  44 pluck 74x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  45 pluck 71x3, marimba 67x3, bell 76x3 70%, bass 40x4, shaker
+  46 pluck 67x3, marimba 71x3, bell 79x3 70%, shaker 45%
+  47 pluck 69x3, marimba 72x3, bell 81x3 70%, shaker
+  48 pluck 67x3, marimba 74x3, bell 83x3 70%, shaker 45%

@@ -1,0 +1,55 @@
+check: holds, 12 states
+goal: found, 12 states
+    [t |-> 9]
+    [t |-> 10]
+    [t |-> 11]
+    is moment 12
+play: [title |-> "Cross", bpm |-> 96, beat |-> 3, swing |-> 0]
+   1 marimba 48x4, bell 72x3, pad 48x12 40%, pad 55x12 40%, kick, clap
+   2 rest
+   3 rest
+   4 bell 76x3
+   5 marimba 55x4
+   6 rest
+   7 bell 72x3, kick
+   8 rest
+   9 marimba 48x4
+  10 bell 76x3
+  11 rest
+  12 rest
+  13 marimba 48x4, bell 72x3, pad 48x12 40%, pad 55x12 40%, kick, clap
+  14 rest
+  15 rest
+  16 bell 76x3
+  17 marimba 55x4
+  18 rest
+  19 bell 72x3, kick
+  20 rest
+  21 marimba 48x4
+  22 bell 76x3
+  23 rest
+  24 rest
+  25 marimba 48x4, bell 72x3, pad 48x12 40%, pad 55x12 40%, kick, clap
+  26 rest
+  27 rest
+  28 bell 76x3
+  29 marimba 55x4
+  30 rest
+  31 bell 72x3, kick
+  32 rest
+  33 marimba 48x4
+  34 bell 76x3
+  35 rest
+  36 rest
+  37 marimba 48x4, bell 72x3, pad 48x12 40%, pad 55x12 40%, kick, clap
+  38 rest
+  39 rest
+  40 bell 76x3
+  41 marimba 55x4
+  42 rest
+  43 bell 72x3, kick
+  44 rest
+  45 marimba 48x4
+  46 bell 76x3
+  47 rest
+  48 rest
