@@ -44,7 +44,7 @@ Play == << Drum("kick", "x...x...x...x...", step),
 | [Phase](https://temporalbeatstudio.julin.ai/#phase) | marimbas | One pattern twice, slipping against itself |
 | [Rain](https://temporalbeatstudio.julin.ai/#rain) | slow beat | Chords walk on a graph, and the tune stands on the chord on strong beats |
 
-Their specs are in [songs](songs). [Writing a song](docs/guide.md) goes from an empty file to a song of your own.
+Their specs are in [songs](songs). The [tutorial](docs/tutorial.md) goes from nothing to a checked loop in ten minutes, the [guide](docs/guide.md) answers "how do I..." questions, and the [reference](docs/reference.md) lists every operator. There is a [gallery of the songs](https://temporalbeatstudio.julin.ai/songs/).
 
 ## On the command line
 
