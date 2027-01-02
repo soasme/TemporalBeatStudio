@@ -14,7 +14,9 @@ function step() {
   const [target, text] = STEPS[at], last = at === STEPS.length - 1;
   document.querySelector(".touring")?.classList.remove("touring");
   $(target).classList.add("touring");
-  $(target).scrollIntoView({ block: "center", behavior: "auto" });
+  $(target).scrollIntoView({ block: "nearest" });
+  const { top, bottom } = $(target).getBoundingClientRect();
+  box.classList.toggle("top", top + bottom > innerHeight);   // the card goes where it does not cover what it points at
   box.querySelector("p").textContent = text;
   box.querySelector("h2").textContent = `Tour, ${at + 1} of ${STEPS.length}`;
   box.querySelector("[data-go]").textContent = last ? "Done" : "Next";
