@@ -1,0 +1,55 @@
+check: holds, 52 states
+goal: found, 19 states
+    [step |-> 4, note |-> 62]
+    [step |-> 5, note |-> 62]
+    [step |-> 6, note |-> 65]
+    is moment 7
+play: [title |-> "Mode", bpm |-> 90, beat |-> 4, swing |-> 10]
+   1 lead 64x2, pad 40x16 55%, pad 47x16 55%, kick
+   2 rest
+   3 lead 62x2, shaker
+   4 rest
+   5 lead 65x2, rim
+   6 rest
+   7 lead 65x2, shaker
+   8 rest
+   9 lead 64x2, kick
+  10 rest
+  11 lead 60x2, shaker
+  12 rest
+  13 lead 62x2, rim
+  14 rest
+  15 lead 64x2, kick, shaker
+  16 rest
+  17 lead 64x2, pad 40x16 55%, pad 47x16 55%, kick
+  18 rest
+  19 lead 67x2, shaker
+  20 rest
+  21 lead 65x2, rim
+  22 rest
+  23 lead 65x2, shaker
+  24 rest
+  25 lead 64x2, kick
+  26 rest
+  27 lead 65x2, shaker
+  28 rest
+  29 lead 64x2, rim
+  30 rest
+  31 lead 64x2, kick, shaker
+  32 rest
+  33 lead 64x2, pad 40x16 55%, pad 47x16 55%, kick
+  34 rest
+  35 lead 67x2, shaker
+  36 rest
+  37 lead 64x2, rim
+  38 rest
+  39 lead 65x2, shaker
+  40 rest
+  41 lead 64x2, kick
+  42 rest
+  43 lead 67x2, shaker
+  44 rest
+  45 lead 64x2, rim
+  46 rest
+  47 lead 64x2, kick, shaker
+  48 rest

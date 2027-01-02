@@ -1,0 +1,55 @@
+check: holds, 27 states
+goal: found, 7 states
+    [step |-> 1, ghost |-> FALSE]
+    [step |-> 2, ghost |-> FALSE]
+    [step |-> 3, ghost |-> TRUE]
+    is moment 4
+play: [title |-> "Shuffle", bpm |-> 92, beat |-> 4, swing |-> 33]
+   1 kick, hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 38x3 80%
+   2 hat 45%
+   3 hat
+   4 hat 45%, snare 30%
+   5 snare, hat, bass 38x3 80%
+   6 hat 45%
+   7 kick, hat
+   8 hat 45%
+   9 hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 41x3 80%
+  10 kick, hat 45%
+  11 hat
+  12 hat 45%
+  13 snare, hat, bass 43x3 80%
+  14 hat 45%
+  15 hat, snare 30%
+  16 hat 45%, snare 30%
+  17 kick, hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 38x3 80%
+  18 hat 45%, snare 30%
+  19 hat, snare 30%
+  20 hat 45%, snare 30%
+  21 snare, hat, bass 38x3 80%
+  22 hat 45%
+  23 kick, hat
+  24 hat 45%
+  25 hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 41x3 80%
+  26 kick, hat 45%
+  27 hat, snare 30%
+  28 hat 45%
+  29 snare, hat, bass 43x3 80%
+  30 hat 45%, snare 30%
+  31 hat, snare 30%
+  32 hat 45%, snare 30%
+  33 kick, hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 38x3 80%
+  34 hat 45%, snare 30%
+  35 hat, snare 30%
+  36 hat 45%, snare 30%
+  37 snare, hat, bass 38x3 80%
+  38 hat 45%
+  39 kick, hat
+  40 hat 45%, snare 30%
+  41 hat, pad 50x8 40%, pad 57x8 40%, pad 60x8 40%, bass 41x3 80%
+  42 kick, hat 45%
+  43 hat, snare 30%
+  44 hat 45%
+  45 snare, hat, bass 43x3 80%
+  46 hat 45%, snare 30%
+  47 hat, snare 30%
+  48 hat 45%

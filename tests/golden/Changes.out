@@ -1,0 +1,55 @@
+check: holds, 64 states
+goal: found, 64 states
+    [bar |-> 3, step |-> 13]
+    [bar |-> 3, step |-> 14]
+    [bar |-> 3, step |-> 15]
+    is moment 64
+play: [title |-> "Changes", bpm |-> 96, beat |-> 4, swing |-> 0]
+   1 pad 60x16 70%, pad 64x16 70%, pad 67x16 70%, bass 36x4, kick, hat
+   2 rest
+   3 keys 72x2 45%, keys 76x2 45%, keys 79x2 45%, hat
+   4 rest
+   5 snare, hat
+   6 rest
+   7 bass 36x4, keys 72x2 45%, keys 76x2 45%, keys 79x2 45%, kick, hat
+   8 rest
+   9 hat
+  10 rest
+  11 bass 36x4, keys 72x2 45%, keys 76x2 45%, keys 79x2 45%, kick, hat
+  12 rest
+  13 snare, hat
+  14 rest
+  15 keys 72x2 45%, keys 76x2 45%, keys 79x2 45%, hat
+  16 rest
+  17 pad 67x16 70%, pad 71x16 70%, pad 74x16 70%, bass 43x4, kick, hat
+  18 rest
+  19 keys 79x2 45%, keys 83x2 45%, keys 86x2 45%, hat
+  20 rest
+  21 snare, hat
+  22 rest
+  23 bass 43x4, keys 79x2 45%, keys 83x2 45%, keys 86x2 45%, kick, hat
+  24 rest
+  25 hat
+  26 rest
+  27 bass 43x4, keys 79x2 45%, keys 83x2 45%, keys 86x2 45%, kick, hat
+  28 rest
+  29 snare, hat
+  30 rest
+  31 keys 79x2 45%, keys 83x2 45%, keys 86x2 45%, hat
+  32 rest
+  33 pad 69x16 70%, pad 72x16 70%, pad 76x16 70%, bass 45x4, kick, hat
+  34 rest
+  35 keys 81x2 45%, keys 84x2 45%, keys 88x2 45%, hat
+  36 rest
+  37 snare, hat
+  38 rest
+  39 bass 45x4, keys 81x2 45%, keys 84x2 45%, keys 88x2 45%, kick, hat
+  40 rest
+  41 hat
+  42 rest
+  43 bass 45x4, keys 81x2 45%, keys 84x2 45%, keys 88x2 45%, kick, hat
+  44 rest
+  45 snare, hat
+  46 rest
+  47 keys 81x2 45%, keys 84x2 45%, keys 88x2 45%, hat
+  48 rest

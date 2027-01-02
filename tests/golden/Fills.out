@@ -1,0 +1,55 @@
+check: holds, 96 states
+goal: found, 94 states
+    [bar |-> 3, step |-> 13, fill |-> "tom"]
+    [bar |-> 3, step |-> 14, fill |-> "tom"]
+    [bar |-> 3, step |-> 15, fill |-> "tom"]
+    is moment 64
+play: [title |-> "Fills", bpm |-> 108, beat |-> 4, swing |-> 0]
+   1 kick, hat
+   2 hat 45%
+   3 hat
+   4 hat 45%
+   5 snare, hat
+   6 hat 45%
+   7 kick, hat
+   8 hat 45%
+   9 kick, hat
+  10 hat 45%
+  11 hat
+  12 hat 45%
+  13 snare, hat
+  14 hat 45%
+  15 hat
+  16 hat 45%
+  17 kick, hat
+  18 hat 45%
+  19 hat
+  20 hat 45%
+  21 snare, hat
+  22 hat 45%
+  23 kick, hat
+  24 hat 45%
+  25 kick, hat
+  26 hat 45%
+  27 hat
+  28 hat 45%
+  29 snare, hat
+  30 hat 45%
+  31 hat
+  32 hat 45%
+  33 kick, hat
+  34 hat 45%
+  35 hat
+  36 hat 45%
+  37 snare, hat
+  38 hat 45%
+  39 kick, hat
+  40 hat 45%
+  41 kick, hat
+  42 hat 45%
+  43 hat
+  44 hat 45%
+  45 snare, hat
+  46 hat 45%
+  47 hat
+  48 hat 45%

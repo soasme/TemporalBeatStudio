@@ -1,0 +1,55 @@
+check: holds, 136 states
+goal: found, 34 states
+    [step |-> 6, bar |-> 1, mode |-> "battle", before |-> "battle"]
+    [step |-> 7, bar |-> 1, mode |-> "battle", before |-> "battle"]
+    [step |-> 8, bar |-> 1, mode |-> "battle", before |-> "battle"]
+    is moment 25
+play: [title |-> "Quest", bpm |-> 128, beat |-> 4, swing |-> 0]
+   1 pad 62x16 50%, pad 69x16 50%, pad 77x16 50%, pluck 74x3 45%, shaker
+   2 rest
+   3 rest
+   4 rest
+   5 pluck 81x3 45%, shaker 45%
+   6 rest
+   7 rest
+   8 rest
+   9 pluck 89x3 45%, shaker
+  10 rest
+  11 rest
+  12 rest
+  13 pluck 74x3 45%, shaker 45%
+  14 rest
+  15 rest
+  16 rest
+  17 pad 65x16 50%, pad 72x16 50%, pad 77x16 50%, pluck 77x3 45%, shaker
+  18 rest
+  19 rest
+  20 rest
+  21 pluck 84x3 45%, shaker 45%
+  22 rest
+  23 rest
+  24 rest
+  25 pluck 89x3 45%, shaker
+  26 rest
+  27 rest
+  28 rest
+  29 pluck 77x3 45%, shaker 45%
+  30 rest
+  31 rest
+  32 rest
+  33 pad 60x16 50%, pad 67x16 50%, pad 76x16 50%, pluck 72x3 45%, shaker
+  34 rest
+  35 rest
+  36 rest
+  37 pluck 79x3 45%, shaker 45%
+  38 rest
+  39 rest
+  40 rest
+  41 pluck 88x3 45%, shaker
+  42 rest
+  43 rest
+  44 rest
+  45 pluck 72x3 45%, shaker 45%
+  46 rest
+  47 rest
+  48 rest

@@ -1,0 +1,55 @@
+check: holds, 100960 states
+goal: found, 13153 states
+    [step |-> 10, call |-> <<0, 0, 0>>, answer |-> <<0, 0>>]
+    [step |-> 11, call |-> <<0, 0, 0>>, answer |-> <<0, 0>>]
+    [step |-> 12, call |-> <<0, 0, 0>>, answer |-> <<0, 0, 0>>]
+    is moment 13
+play: [title |-> "Answer", bpm |-> 100, beat |-> 4, swing |-> 15]
+   1 pluck 74x2, pad 55x16 45%, pad 62x16 45%, kick
+   2 rest
+   3 pluck 67x2, hat
+   4 rest
+   5 pluck 72x2
+   6 rest
+   7 hat
+   8 rest
+   9 bell 86x4 80%, kick
+  10 rest
+  11 bell 79x4 80%, hat
+  12 rest
+  13 bell 84x4 80%
+  14 rest
+  15 hat
+  16 rest
+  17 pluck 77x2, pad 55x16 45%, pad 62x16 45%, kick
+  18 rest
+  19 pluck 74x2, hat
+  20 rest
+  21 pluck 74x2
+  22 rest
+  23 hat
+  24 rest
+  25 bell 84x4 80%, kick
+  26 rest
+  27 bell 86x4 80%, hat
+  28 rest
+  29 bell 89x4 80%
+  30 rest
+  31 hat
+  32 rest
+  33 pluck 79x2, pad 55x16 45%, pad 62x16 45%, kick
+  34 rest
+  35 pluck 70x2, hat
+  36 rest
+  37 pluck 70x2
+  38 rest
+  39 hat
+  40 rest
+  41 bell 84x4 80%, kick
+  42 rest
+  43 bell 91x4 80%, hat
+  44 rest
+  45 bell 82x4 80%
+  46 rest
+  47 hat
+  48 rest
