@@ -4,6 +4,7 @@ import { Song, check, fmt, padsOf } from "./song.js";
 import { stepSeconds } from "./sound.js";
 import { Player } from "./player.js";
 import { show as showRoll } from "./roll.js";
+import { toured, tour } from "./tour.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, props, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
@@ -58,7 +59,7 @@ async function rehearse(song) {
   return moments;
 }
 
-let latest = 0;
+let latest = 0, loaded = null;   // loaded is the page whose rules last worked
 /** Has the page's rules take the place of those that play. With `goOn`, from where the music is. Until they are known to work, the old ones play on. */
 async function load({ goOn = false } = {}) {
   const mine = ++latest;
@@ -76,12 +77,13 @@ async function load({ goOn = false } = {}) {
       take(next);
       if (!player.playing) player.show(moments);
     }
+    loaded = page;
     show("wrong", "");
     pads();
     return true;
   } catch (e) {
     next?.close();
-    if (mine === latest) show("wrong", e.message);
+    if (mine === latest) show("wrong", loaded === page ? `${e.message}\nThe last rules that worked keep playing. Mend this and they change at once.` : e.message);
   } finally { swapping = null; }
 }
 function take(next) { song?.close(); song = next; }
@@ -94,7 +96,7 @@ async function play() {
 }
 function stop() { player.stop(); buttons(); }
 const ready = (well) => { for (const b of ["play", "export", "check", "compose"]) $(b).disabled = !well; };
-const buttons = () => show("play", player.playing ? "Stop" : "Play");
+const buttons = () => { show("play", player.playing ? "Stop" : "Play"); show("sound", player.playing ? "Sound on" : "Sound off"); };
 
 $("play").onclick = () => (player.playing ? (stop(), show("says", "Stopped. Play goes on from here.")) : play());
 $("again").onclick = async () => {
@@ -305,3 +307,5 @@ setInterval(() => {   // the state that is heard now
 }, 50);
 showRoll($("roll"), player);
 open(wanted() ?? pages[0]);
+$("again-tour").onclick = tour;
+if (!toured()) tour();
