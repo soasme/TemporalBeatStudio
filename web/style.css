@@ -50,3 +50,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2.5rem; }
 .guide { max-width: 46rem; margin: 0 auto; padding-block: 2rem 3rem; } .guide > * + * { margin-top: 1rem; } .guide h1 { font-weight: 600; font-size: 2.25rem; } .guide h2 { margin-top: 2.75rem; font-size: 1.75rem; } .guide h3 { margin: 2rem 0 0; font-size: 1.25rem; }
 .guide pre { background: var(--paper); border: 1px solid var(--line); padding: 1rem 1.2rem; overflow-x: auto; font: .875rem/1.55 var(--code); font-variant-ligatures: none; } .guide code { font-family: var(--code); font-size: .86em; font-variant-ligatures: none; } .guide pre code { font-size: 1em; }
 .guide ul, .guide ol { padding-left: 1.3rem; } .guide li + li { margin-top: .35rem; } .guide table { border-collapse: collapse; width: 100%; } .guide th, .guide td { text-align: left; vertical-align: top; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+
+/* the tour, and the links of the bar */
+.bar button { border: 0; background: none; padding: 0; text-decoration: underline; color: #fff; } .bar output { opacity: .85; }
+#tour { position: fixed; z-index: 2; inset: auto 1rem 1rem 1rem; max-width: 26rem; display: grid; gap: .6rem; padding: 1rem 1.2rem; background: var(--paper); color: var(--text); border: 2px solid var(--gold); box-shadow: 0 .4rem 1.5rem #0006; }
+#tour p { overflow-wrap: anywhere; } #tour button { min-height: 2.75rem; padding: .3rem .9rem; background: var(--paper); border: 1px solid var(--text); } #tour [data-go] { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.touring { outline: 3px solid var(--gold); outline-offset: 4px; scroll-margin-block: 1rem; } textarea.touring, section.touring { outline-color: var(--red); }
+#tour.top { inset: 1rem 1rem auto 1rem; }
+@media (min-width: 48rem) { #tour { inset: auto auto 1.5rem 1.5rem; } #tour.top { inset: 1rem auto auto 1.5rem; } }
+.bar span { flex-wrap: wrap; gap: 0 1rem; } header .touring { outline-color: #fff; }
+.songs { list-style: none; padding: 0; display: grid; gap: 1.5rem; } .songs h2 { margin: 0; font-size: 1.5rem; } .songs li { border-top: 1px solid var(--line); padding-top: 1rem; } .songs li > * + * { margin-top: .4rem; }

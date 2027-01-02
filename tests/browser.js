@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png" };
@@ -27,6 +28,7 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
   page.on("request", (r) => { if (!/^(http:\/\/127\.0\.0\.1|blob:|data:)/.test(r.url())) wrong.push(`asks ${r.url()}`); });
   // What is heard: every sample that is put on the clock, and when.
   await page.addInitScript(() => {
+    if (!location.search.includes("tour")) localStorage.setItem("beat:toured", "1");
     globalThis.heard = [];
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (at) { const l = this.buffer.getChannelData(0); heard.push({ at, n: l.length, loud: Math.max(...l.map(Math.abs)) }); return start.call(this, at); };
@@ -176,8 +178,41 @@ for (const [device, width, height] of [["phone", 390, 844], ["desk", 1280, 900]]
     await offered("Drop");
     await page.click("#close");
   }
+  // A newcomer is walked round once, and the walk is skipped with a key. No sound starts before Play.
+  await page.evaluate(() => localStorage.removeItem("beat:toured"));
+  await page.goto(`${url}?tour`);
+  await page.waitForSelector("#tour");
+  for (let i = 1; i < 5; i++) { assert.match(await page.innerText("#tour h2"), new RegExp(`${i} of 5`)); await page.click("#tour [data-go]"); }
+  await page.click("#tour [data-go]");
+  assert(!await page.isVisible("#tour"));
+  await page.reload();
+  await says("says", "One of its performances");
+  assert(!await page.isVisible("#tour"), "the tour comes back after it was finished");
+  await page.click("#again-tour");
+  await page.keyboard.press("Escape");
+  assert(!await page.isVisible("#tour"));
+  assert.equal(await page.innerText("#sound"), "Sound off");
+  assert.equal(await page.evaluate(() => heard.length), 0, "something sounded before Play");
+  await page.click("#play");
+  await says("sound", "Sound on");
+
+  // Every page has no barrier that axe finds, and every link on it that stays here leads to a page.
+  const gallery = JSON.parse(readFileSync(new URL("../web/songs.json", import.meta.url), "utf8"));
+  await page.goto(`${url}songs/`);
+  assert.equal(await page.locator(".songs li").count(), gallery.length);
+  for (const address of ["", "songs/", "tutorial/", "guide/", "reference/"]) {
+    await page.goto(url + address);
+    await page.waitForSelector(address ? "article" : "#play:enabled");
+    await page.addScriptTag({ path: fileURLToPath(new URL("../node_modules/axe-core/axe.min.js", import.meta.url)) });
+    const { violations } = await page.evaluate(() => axe.run());
+    assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`), [], `${address || "the studio"}`);
+    for (const href of await page.$$eval("a[href]", (as) => as.map((a) => a.href).filter((h) => h.startsWith(location.origin)))) {
+      const r = await page.request.get(href);
+      assert(r.ok(), `${address}: ${href} is ${r.status()}`);
+    }
+  }
   await page.goto(`${url}guide/`);
-  assert.equal(await page.innerText("article h1"), "Writing a song");
+  assert.equal(await page.innerText("article h1"), "Guide");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the guide is wider than the screen");
   if (process.env.SHOTS) { await page.screenshot({ path: `${process.env.SHOTS}/guide-${device}.png` }); await page.goto(url); await says("says", "One of"); await page.waitForTimeout(500); await page.screenshot({ path: `${process.env.SHOTS}/${device}.png`, fullPage: true }); }
   assert.deepEqual(wrong, []);

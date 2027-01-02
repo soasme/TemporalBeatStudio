@@ -15,12 +15,12 @@
 </head>
 <body>
 <header>
-  <p class="wide bar">Temporal Beat Studio <span><a href="guide/">Guide</a> <a href="https://github.com/soasme/TemporalBeatStudio">Source</a></span></p>
+  <p class="wide bar">Temporal Beat Studio <span><output id="sound">Sound off</output> <button type="button" id="again-tour">Tour</button> <a href="songs/">Songs</a> <a href="tutorial/">Tutorial</a> <a href="guide/">Guide</a> <a href="https://github.com/soasme/TemporalBeatStudio">Source</a></span></p>
   <h1 class="wide" id="songs">song ∈ { … }</h1>
   <div class="wide"><p id="about">Make music by writing its rules.</p></div>
   <canvas id="roll" role="img" aria-label="The notes that were played, and in outline those that could have been"></canvas>
   <div class="wide" id="deck">
-    <button type="button" id="play" disabled>Play</button>
+    <button type="button" id="play" aria-keyshortcuts="Space" disabled>Play</button>
     <button type="button" id="again" disabled>Start again</button>
     <button type="button" id="export" disabled>Export</button>
     <span id="pads"></span>
@@ -29,8 +29,8 @@
 </header>
 
 <main class="wide">
-  <section aria-labelledby="h-numbers"><h2 id="h-numbers">Turn a number</h2><div id="numbers"></div></section>
-  <section aria-labelledby="h-check"><h2 id="h-check">Ask the checker</h2>
+  <section id="numbers-box" aria-labelledby="h-numbers"><h2 id="h-numbers">Turn a number</h2><div id="numbers"></div></section>
+  <section id="checks" aria-labelledby="h-check"><h2 id="h-check">Ask the checker</h2>
     <p>You hear one performance. The checker looks at all of them.</p>
     <div class="row"><button type="button" id="check" disabled>Check every performance</button><button type="button" id="compose" disabled>Compose a way to Goal</button></div>
     <p id="answer" role="status"></p><button type="button" id="hear" hidden>Hear it</button>
@@ -43,7 +43,7 @@
     <div id="wrong" role="alert"></div>
     <h3>The state now</h3>
     <dl id="state"></dl>
-    <p>The <a href="guide/">guide</a> goes from an empty file to a checked song, and lists every voice, drum and helper.</p>
+    <p>The <a href="tutorial/">tutorial</a> takes ten minutes. The <a href="guide/">guide</a> answers how to do one thing, and the <a href="reference/">reference</a> lists every operator.</p>
   </section>
 </main>
 <dialog id="exporting" aria-labelledby="h-export">
